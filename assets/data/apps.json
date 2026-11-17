@@ -859,7 +859,7 @@
     "size": "11.2",
     "developer": "شركة كونكت تاق",
     "audience": "الجمهور العام",
-    "packageId": "com.network.tayf",
+    "packageId": "org.connecttag.tayf",
     "privacyPolicyUrl": "https://connecttag.org/company/projects/apps/tayf-spectrum/privacy-policy",
     "termsOfUseUrl": "https://connecttag.org/company/projects/apps/tayf-spectrum/terms-of-use",
     "deleteDataUrl": null,
