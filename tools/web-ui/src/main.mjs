@@ -4,7 +4,7 @@ import {
   bar,
   copy,
   lookupLink,
-  menu,
+  footer,
   products,
   release,
 } from "./products.mjs";
@@ -131,29 +131,40 @@ async function decorate(response, id, path, method) {
     .on('meta[name="theme-color"]', {
       element: (e) => e.setAttribute("content", "#12393d"),
     });
-  if (id === "soor") {
-    rw.on("header .nav-actions", {
-      element: (e) => write(e, menu(id), "prepend"),
+  rw.on("body > footer", {
+    element: (e) => write(e, footer(id, path), "replace"),
+  });
+  if (id === "net") {
+    // Keep the directory's current navigation, including categories added by its own releases.
+    const slot = "<!--ct-native-nav-->";
+    const [before, after] = bar(id, path, slot).split(slot);
+    rw.on("body > header", {
+      element(e) {
+        write(e, before, "prepend");
+        write(e, after);
+      },
     })
-      .on(".hero-actions", { element: (e) => write(e, lookupLink) })
-      .on('link[href^="https://fonts.googleapis.com/"]', {
-        element: (e) => e.remove(),
+      .on("header .bar", { element: (e) => e.removeAndKeepContent() })
+      .on("header .brand", { element: (e) => e.remove() })
+      .on("header nav", {
+        element: (e) => e.setAttribute("class", "ct-site-links"),
       });
+  } else {
+    rw.on("body > header", {
+      element: (e) => e.setInnerContent(bar(id, path), { html: true }),
+    });
+  }
+  if (id === "soor") {
+    rw.on(".hero-actions", { element: (e) => write(e, lookupLink) }).on(
+      'link[href^="https://fonts.googleapis.com/"]',
+      { element: (e) => e.remove() },
+    );
   } else if (id === "net") {
-    rw.on("header", { element: (e) => write(e, bar(id), "prepend") })
-      .on("header .brand", { element: (e) => e.remove() }).on('footer a[href="https://connecttag.org/"]',{element:e=>e.setInnerContent("كونكت تاق")})
-      .on("article.panel .titleline .tag bdi", {
-        element: (e) => write(e, copy, "after"),
-      });
+    rw.on("article.panel .titleline .tag bdi", {
+      element: (e) => write(e, copy, "after"),
+    });
   } else if (id === "lookup") {
-    rw.on("header", {
-      element: (e) =>
-        e.setInnerContent(
-          bar(id) +
-            '<div class="ct-context"><a href="/methodology">المنهجية</a><a href="/contact">تواصل معنا</a></div>',
-          { html: true },
-        ),
-    }).on("#result", {
+    rw.on("#result", {
       element: (e) =>
         write(
           e,
@@ -162,9 +173,7 @@ async function decorate(response, id, path, method) {
         ),
     });
   } else {
-    rw.on("header", {
-      element: (e) => e.setInnerContent(bar(id), { html: true }),
-    }).on(".box > div > bdi", { element: (e) => write(e, copy, "after") });
+    rw.on(".box > div > bdi", { element: (e) => write(e, copy, "after") });
     if (path === "/")
       rw.on("form.search", {
         element: (e) =>
@@ -184,17 +193,27 @@ export default class ConnectTagUI extends WorkerEntrypoint {
   }
   async fetch(request) {
     const url = new URL(request.url);
-    if (url.hostname === "ct-ui.internal" && url.pathname.startsWith(assets))
-      return asset(request, url.pathname);
     const id =
       url.hostname === products.net.host
         ? "net"
         : url.hostname === products.soor.host
           ? "soor"
           : null;
-    if (!id) return new Response(null, { status: 404 });
+    const privateHost = url.hostname === "ct-ui.internal";
+    if (!id && !privateHost) return new Response(null, { status: 404 });
     if (url.pathname.startsWith(assets)) return asset(request, url.pathname);
-    if (request.method === "GET" || request.method === "HEAD") this.ctx.passThroughOnException();
+    if (
+      url.pathname.startsWith("/_connecttag/ui/1.0.0/") &&
+      ["GET", "HEAD"].includes(request.method)
+    ) {
+      return this.env.PREVIOUS_UI.fetch(
+        "https://ct-ui.internal" + url.pathname,
+        { method: request.method },
+      );
+    }
+    if (privateHost) return new Response(null, { status: 404 });
+    if (request.method === "GET" || request.method === "HEAD")
+      this.ctx.passThroughOnException();
     return decorate(
       await fetch(request, { redirect: "manual" }),
       id,

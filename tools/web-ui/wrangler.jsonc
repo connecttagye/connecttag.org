@@ -1,4 +1,5 @@
 {
- "name":"connecttag-ui-v1-0-0","main":"dist/worker.mjs","compatibility_date":"2026-12-05",
+ "name":"connecttag-ui-v1-0-1","main":"dist/worker.mjs","compatibility_date":"2026-12-05",
+ "services":[{"binding":"PREVIOUS_UI","service":"connecttag-ui-v1-0-0"}],
  "workers_dev":false,"preview_urls":false,"build":{"command":"npm run build"}
 }

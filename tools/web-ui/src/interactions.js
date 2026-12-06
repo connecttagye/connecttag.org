@@ -1,8 +1,66 @@
-const openMenus = () => document.querySelectorAll("details.ct-services[open]");
+const fallbackMenu = document.querySelector("details.ct-services");
+if (
+  fallbackMenu &&
+  typeof HTMLDialogElement !== "undefined" &&
+  HTMLDialogElement.prototype.showModal
+) {
+  const panel = fallbackMenu.querySelector(".ct-panel"),
+    summary = fallbackMenu.querySelector("summary"),
+    close = panel.querySelector(".ct-close");
+  const dialog = document.createElement("dialog"),
+    trigger = document.createElement("button");
+  dialog.id = "ct-navigation";
+  dialog.className = "ct-dialog";
+  dialog.setAttribute("aria-labelledby", "ct-menu-title");
+  trigger.type = "button";
+  trigger.className = "ct-toggle";
+  trigger.setAttribute("aria-haspopup", "dialog");
+  trigger.setAttribute("aria-controls", dialog.id);
+  trigger.setAttribute("aria-expanded", "false");
+  trigger.append(...summary.childNodes);
+  dialog.append(panel);
+  document.body.append(dialog);
+  fallbackMenu.replaceWith(trigger);
+  close.hidden = false;
+  trigger.addEventListener("click", () => {
+    dialog.showModal();
+    trigger.setAttribute("aria-expanded", "true");
+    document.documentElement.classList.add("ct-menu-open");
+    close.focus();
+  });
+  close.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (e) => {
+    if (e.target instanceof Element && e.target.closest("a")) {
+      dialog.close();
+      return;
+    }
+    if (e.target !== dialog) return;
+    const r = dialog.getBoundingClientRect();
+    if (
+      e.clientX < r.left ||
+      e.clientX > r.right ||
+      e.clientY < r.top ||
+      e.clientY > r.bottom
+    )
+      dialog.close();
+  });
+  dialog.addEventListener("close", () => {
+    document.documentElement.classList.remove("ct-menu-open");
+    trigger.setAttribute("aria-expanded", "false");
+    if (
+      !dialog.open &&
+      (document.activeElement === document.body ||
+        dialog.contains(document.activeElement))
+    )
+      trigger.focus();
+  });
+  window.addEventListener("pagehide", () => {
+    if (dialog.open) dialog.close();
+  });
+}
 document.addEventListener("click", async (event) => {
   const target = event.target;
   if (!(target instanceof Element)) return;
-  for (const menu of openMenus()) if (!menu.contains(target)) menu.open = false;
   const button = target.closest("button.ct-copy");
   if (!button) return;
   const value = button.previousElementSibling?.textContent?.trim();
@@ -20,16 +78,6 @@ document.addEventListener("click", async (event) => {
     sel?.addRange(range);
     feedback.textContent = english ? "Select and copy" : "حدّد النص لنسخه";
   }
-});
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape")
-    for (const menu of openMenus()) {
-      menu.open = false;
-      menu.querySelector("summary")?.focus();
-    }
-});
-document.addEventListener("focusin", (e) => {
-  for (const m of openMenus()) if (!m.contains(e.target)) m.open = false;
 });
 const result = document.getElementById("result"),
   template = document.getElementById("ct-copy-template");
