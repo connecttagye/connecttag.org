@@ -1,0 +1,7 @@
+# Connect Tag Web UI 1.0.0
+
+Shared Arabic/English product navigation, Cairo typography, search and identifier presentation. The official Cairo font files are read from the parent website's assets/fonts. They are served under the local hostname of each product. The shared module never requests a font or script from a third party.
+
+Run npm ci, npm test and npm run build from this directory. Deploy dist/worker.mjs as an ES module under the immutable service name connecttag-ui-v1-0-0, compatibility date 2026-12-05. The module needs no secrets or data bindings. Disable workers.dev and preview URLs.
+
+In the ConnectTag account, SoorLookup and AppGuideSys Pages retain their original service bindings and add WEB_UI pointing to this version. Their adapters forward only public HTML responses and serve versioned assets from /_connecttag/ui/1.0.0/. In the connecttag.org zone account, attach the same release to the exact patterns netguide.connecttag.org/* and soor-net.connecttag.org/*. The route delegates to each original custom-domain Worker using fetch and preserves its API, cache policy and publishing cycle. Each hostname can move or roll back independently. For a new release, increment both the immutable asset directory and service name before updating the selected bindings or routes. Roll Pages back to its preceding deployment, or remove/repoint only the selected route to restore the underlying custom domain.
