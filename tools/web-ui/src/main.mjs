@@ -125,6 +125,7 @@ async function decorate(response, id, path, method) {
     'interactions.js" integrity="' +
     sri +
     '"></script>';
+  const remove = { element: (e) => e.remove() };
   const rw = new HTMLRewriter()
     .on("html", { element: (e) => e.setAttribute("data-ct", id) })
     .on("head", { element: (e) => write(e, head) })
@@ -147,7 +148,10 @@ async function decorate(response, id, path, method) {
       .on("header .bar", { element: (e) => e.removeAndKeepContent() })
       .on("header .brand", { element: (e) => e.remove() })
       .on("header nav", {
-        element: (e) => e.setAttribute("class", "ct-site-links"),
+        element(e) {
+          e.setAttribute("class", "ct-site-links");
+          e.setAttribute("aria-labelledby", "ct-menu-title");
+        },
       });
   } else {
     rw.on("body > header", {
@@ -155,15 +159,18 @@ async function decorate(response, id, path, method) {
     });
   }
   if (id === "soor") {
-    rw.on(".hero-actions", { element: (e) => write(e, lookupLink) }).on(
-      'link[href^="https://fonts.googleapis.com/"]',
-      { element: (e) => e.remove() },
-    );
+    rw.on(".hero-actions", { element: (e) => write(e, lookupLink) })
+      .on('.hero-actions a[href="#features"]', remove)
+      .on(".hero-showcase-wrapper .floating-badge", remove)
+      .on(".hero-content .hero-trust-row", remove)
+      .on('link[href^="https://fonts.googleapis.com/"]', remove);
   } else if (id === "net") {
+    rw.on('.hero .diagram[aria-hidden="true"]', remove);
     rw.on("article.panel .titleline .tag bdi", {
       element: (e) => write(e, copy, "after"),
     });
   } else if (id === "lookup") {
+    rw.on(".hero .hero-icon", remove);
     rw.on("#result", {
       element: (e) =>
         write(
@@ -174,15 +181,7 @@ async function decorate(response, id, path, method) {
     });
   } else {
     rw.on(".box > div > bdi", { element: (e) => write(e, copy, "after") });
-    if (path === "/")
-      rw.on("form.search", {
-        element: (e) =>
-          write(
-            e,
-            '<div class="ct-examples"><span>جرّب</span><a href="/search?q=com.android.bluetooth">بلوتوث</a><a href="/search?q=com.samsung.android.smartmirroring" dir="ltr">Smart View</a></div>',
-            "after",
-          ),
-      });
+    if (path === "/") rw.on('.hero .art[aria-hidden="true"]', remove);
   }
   return rw.transform(res);
 }
@@ -203,7 +202,8 @@ export default class ConnectTagUI extends WorkerEntrypoint {
     if (!id && !privateHost) return new Response(null, { status: 404 });
     if (url.pathname.startsWith(assets)) return asset(request, url.pathname);
     if (
-      url.pathname.startsWith("/_connecttag/ui/1.0.0/") &&
+      (url.pathname.startsWith("/_connecttag/ui/1.0.0/") ||
+        url.pathname.startsWith("/_connecttag/ui/1.0.1/")) &&
       ["GET", "HEAD"].includes(request.method)
     ) {
       return this.env.PREVIOUS_UI.fetch(

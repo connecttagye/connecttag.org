@@ -272,118 +272,52 @@ html.ct-menu-open {
   }
 }
 html[data-ct] footer.ct-footer {
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  max-width: none;
-  margin: 32px 0 0;
+  margin: 24px 0 0;
   padding: 0;
-  color: #d9e7e2;
+  max-width: none;
+  color: #dceae4;
   background: #103439;
   border: 0;
-  border-top: 3px solid #7bc0a4;
-  font: 500 0.92rem/1.75 var(--ct-font);
+  font: 550 0.9rem/1.6 var(--ct-font);
   text-align: start;
 }
+.ct-footer .ct-foot-wrap,
+.ct-footer .ct-foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
 .ct-footer .ct-foot-wrap {
-  display: block;
   box-sizing: border-box;
-  margin: auto;
   max-width: 1080px;
-  padding: 30px clamp(16px, 4vw, 44px) 16px;
+  margin: auto;
+  padding: 10px clamp(14px, 4vw, 44px);
+  justify-content: space-between;
+  column-gap: 28px;
 }
-.ct-footer .ct-foot-grid {
-  display: grid;
-  grid-template-columns: minmax(165px, 1.33fr) repeat(3, minmax(120px, 1fr));
-  align-items: start;
-  gap: 20px 26px;
-}
-.ct-footer .ct-foot-brand,
-.ct-footer .ct-group,
-.ct-footer .ct-group > div {
-  display: block;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-}
-.ct-footer .ct-foot-brand p {
-  margin: 10px 0 0;
-  color: #c1d7cf;
-  font: 500 0.88rem/1.85 var(--ct-font);
-  max-width: 30ch;
+.ct-footer .ct-foot-links {
+  column-gap: clamp(14px, 2vw, 24px);
 }
 .ct-footer a {
-  color: #d7ebe1;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
   text-decoration: none;
 }
-.ct-footer a:hover {
+.ct-footer .ct-credit {
+  gap: 0.35em;
   color: white;
+  font-weight: 700;
+}
+.ct-footer a:hover,
+.ct-footer a[aria-current] {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.ct-footer a:focus-visible {
-  outline: 3px solid #f7c374;
+html[data-ct] .ct-footer a:focus-visible {
+  outline: 2px solid #f7c374;
   outline-offset: 2px;
-}
-.ct-footer .ct-foot-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  font: 800 1.02rem/1.65 var(--ct-font);
-  color: white;
-}
-.ct-foot-title .ct-mark {
-  width: 36px;
-  height: 36px;
-  color: #bcf1d6;
-  background: #204b4c;
-  border: 1px solid #456966;
-}
-.ct-footer .ct-group h3 {
-  margin: 1px 0 8px;
-  color: white;
-  font: 750 0.92rem/1.65 var(--ct-font);
-}
-.ct-footer .ct-group a {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 34px;
-  font-size: 0.86rem;
-  color: #d7ebe1;
-}
-.ct-footer .ct-group .ct-icon {
-  width: 15px;
-  height: 15px;
-  color: #9fcfb7;
-}
-.ct-footer .ct-credit {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  border-top: 1px solid #406260;
-  padding-top: 13px;
-  margin-top: 24px;
-  font-size: 0.82rem;
-  color: #bbd3c8;
-}
-@media (max-width: 760px) {
-  .ct-footer .ct-foot-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-  }
-  .ct-footer .ct-group a {
-    min-height: 38px;
-  }
-}
-@media (max-width: 370px) {
-  .ct-footer .ct-foot-grid {
-    gap: 16px 12px;
-  }
-  .ct-footer .ct-foot-title {
-    font-size: 0.95rem;
-  }
 }
 html[data-ct]:not([data-ct="soor"]) body {
   color: var(--ct-ink);
@@ -406,6 +340,15 @@ html[data-ct]:not([data-ct="soor"]) main .hero {
     radial-gradient(ellipse at 5% 5%, #21605c, transparent 60%), #113b40;
   color: white;
   padding: clamp(22px, 4.5vw, 44px);
+}
+html[data-ct="net"] .hero .heroText {
+  max-width: none;
+}
+html[data-ct="apps"] .hero {
+  grid-template-columns: minmax(0, 1fr);
+}
+html[data-ct="apps"] .hero form {
+  max-width: 720px;
 }
 html[data-ct]:not([data-ct="soor"]) main h1 {
   font-size: clamp(1.58rem, 4vw, 2.55rem);
@@ -545,30 +488,10 @@ html[data-ct="soor"] .hero-actions {
   .ct-bar {
     flex-shrink: 0;
   }
-  html[data-ct="lookup"] .hero-icon {
-    width: 44px;
-    height: 48px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .ct-services * {
     scroll-behavior: auto;
     transition: none;
   }
-}
-.ct-examples {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-block-start: 12px;
-  font-size: 0.82rem;
-  color: #d5e8df;
-}
-.ct-examples a {
-  border: 1px solid #789e96;
-  color: white;
-  text-decoration: none;
-  border-radius: 20px;
-  padding: 3px 10px;
-  line-height: 1.75;
 }

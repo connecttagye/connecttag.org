@@ -1,4 +1,4 @@
-export const release = "1.0.1";
+export const release = "1.0.2";
 export const assets = "/_connecttag/ui/" + release + "/";
 export const products = {
   company: {
@@ -59,24 +59,6 @@ export const text = (ar, en) =>
 const play =
   "https://play.google.com/store/apps/details?id=org.connecttag.soornet";
 const company = "https://connecttag.org";
-const descriptions = {
-  net: [
-    "مرجع للمنافذ والبروتوكولات وخدمات الشبكة.",
-    "A directory of ports, protocols and network services.",
-  ],
-  lookup: [
-    "هوية النطاقات وعناوين IP وسمعتها من كتالوج سور نت.",
-    "Domain and IP identity and reputation from the Soor Net catalogue.",
-  ],
-  apps: [
-    "تطبيقات أندرويد وصلاحياتها وأثر إدارتها، من كتالوج سور نت.",
-    "Android apps, permissions and management guidance from Soor Net.",
-  ],
-  soor: [
-    "جدار حماية لأندرويد وتحكّم باتصال التطبيقات.",
-    "An Android firewall with per-app network controls.",
-  ],
-};
 const home = (id, path) =>
   id === "soor" && /^\/en(?:\/|$)/.test(path) ? "/en/" : "/";
 function destinations(id, path) {
@@ -115,9 +97,9 @@ function destinations(id, path) {
       main: [
         ["/ports", "المنافذ والخدمات", "Ports and services"],
         ["/protocols", "البروتوكولات", "Protocols"],
-        ["/about", "عن الدليل", "About the guide"],
       ],
       support: [
+        ["/about", "عن الدليل", "About the guide"],
         ["/privacy", "الخصوصية", "Privacy"],
         ["/terms", "شروط الاستخدام", "Terms of use"],
         [company + "/contact", "التواصل والتصحيح", "Contact and corrections"],
@@ -127,7 +109,6 @@ function destinations(id, path) {
     return {
       main: [["/search", "تصفح التطبيقات", "Browse apps"]],
       support: [
-        [company + "/company/", "عن كونكت تاق", "About Connect Tag"],
         [company + "/company/support/", "الدعم الفني", "Technical support"],
       ],
     };
@@ -162,16 +143,14 @@ const links = (items, path) =>
         "</a>",
     )
     .join("");
-const family = (id, includeCurrent) =>
+const family = (id) =>
   Object.entries(products)
-    .filter(([key]) => includeCurrent || (key !== id && key !== "company"))
+    .filter(([key]) => key !== id)
     .map(
-      ([key, p]) =>
+      ([, p]) =>
         '<a href="https://' +
         p.host +
-        '/"' +
-        (key === id ? ' aria-current="location"' : "") +
-        ">" +
+        '/">' +
         icon(p.icon) +
         text(p.name, p.en) +
         "</a>",
@@ -196,19 +175,13 @@ function brand(id, path, cls) {
 }
 const hiddenLabel = (ar, en) =>
   '<span class="ct-trigger-name">' + text(ar, en) + "</span>";
-function section(title, en, body) {
-  return (
-    '<section class="ct-group"><h3>' +
-    text(title, en) +
-    "</h3>" +
-    body +
-    "</section>"
-  );
-}
 export function menu(id, path = "/", nativeNav = "") {
   const d = destinations(id, path);
   const siteLinks =
-    nativeNav || '<nav class="ct-site-links">' + links(d.main, path) + "</nav>";
+    nativeNav ||
+    '<nav class="ct-site-links" aria-labelledby="ct-menu-title">' +
+      links(d.main, path) +
+      "</nav>";
   const language =
     id === "soor"
       ? '<button type="button" class="ct-language" id="langToggle">English</button>'
@@ -223,12 +196,12 @@ export function menu(id, path = "/", nativeNav = "") {
     icon("close") +
     hiddenLabel("إغلاق القائمة", "Close menu") +
     "</button></div>" +
-    section("تصفّح الموقع", "Explore this site", siteLinks) +
-    section(
-      "مواقع كونكت تاق",
-      "Connect Tag sites",
-      '<nav class="ct-site-links">' + family(id, true) + "</nav>",
-    ) +
+    siteLinks +
+    '<section class="ct-group"><h3 id="ct-family-title">' +
+    text("مواقع كونكت تاق", "Connect Tag sites") +
+    '</h3><nav class="ct-site-links" aria-labelledby="ct-family-title">' +
+    family(id) +
+    "</nav></section>" +
     language +
     "</div></details>"
   );
@@ -242,30 +215,16 @@ export function bar(id, path = "/", nativeNav = "") {
   );
 }
 export function footer(id, path = "/") {
-  const d = destinations(id, path),
-    desc = descriptions[id];
+  const { support } = destinations(id, path);
+  const publisher = id === "apps" ? company + "/company/" : company + "/";
   return (
-    '<footer class="ct-footer"><div class="ct-foot-wrap"><div class="ct-foot-grid"><div class="ct-foot-brand">' +
-    brand(id, path, "ct-foot-title") +
-    "<p>" +
-    text(...desc) +
-    "</p></div>" +
-    section(
-      "في هذا الموقع",
-      "On this site",
-      "<div>" + links(d.main, path) + "</div>",
-    ) +
-    section(
-      "مواقع كونكت تاق",
-      "Connect Tag sites",
-      "<div>" + family(id, false) + "</div>",
-    ) +
-    section("المساعدة", "Help", "<div>" + links(d.support, path) + "</div>") +
-    '</div><div class="ct-credit">© ' +
-    new Date().getUTCFullYear() +
-    ' <a href="https://connecttag.org/">' +
+    '<footer class="ct-footer"><div class="ct-foot-wrap"><a class="ct-credit" href="' +
+    publisher +
+    '"><span>© ' + new Date().getUTCFullYear() + "</span> " +
     text("كونكت تاق", "Connect Tag") +
-    "</a></div></div></footer>"
+    '</a><div class="ct-foot-links">' +
+    links(support, path) +
+    "</div></div></footer>"
   );
 }
 export const copy =
