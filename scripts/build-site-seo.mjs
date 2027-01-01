@@ -25,9 +25,12 @@ update(components+'components-bundle.js',s=>{
   return footer(s.slice(0,begin))+privacy+'\n'+s.slice(end);
 });
 const {version}=JSON.parse(read('scripts/version.json'));
+const reviewed = JSON.parse(privacy.match(/const reviewed = new Map\(Object\.entries\((\{[\s\S]*?\})\)\);/)?.[1] || 'null');
+if (!reviewed || !Object.keys(reviewed).length) throw Error('Missing reviewed editorial paths');
 const legacyConsent=/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi;
 function pagePolicy(html,path) {
-  const allowed = /^(?:blog\/[^/]+\.html|index\.html|about\.html|company\/our-company\.html|company\/support\/faq\.html)$/.test(path);
+  const route = '/' + path.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '');
+  const allowed = Object.hasOwn(reviewed, route);
   const adId=html.match(/adsbygoogle\.js\?client=(ca-pub-\d+)/)?.[1] || html.match(/name="ct-editorial-ads" content="(ca-pub-\d+)"/)?.[1];
   const gaId=html.match(/gtag\/js\?id=(G-[A-Z0-9]+)/)?.[1] || html.match(/name="ct-analytics" content="(G-[A-Z0-9]+)"/)?.[1];
   html=html.replace(legacyConsent,script=>/adsbygoogle\.js|www\.googletagmanager\.com\/gtag\/js|__CT_CONSENT_INITIALIZED__|ct_cookie_accepted|gtag\('config',\s*'G-/.test(script)?'':script)
@@ -36,9 +39,9 @@ function pagePolicy(html,path) {
     .replace(/^[ \t]+(?=\r?$)/gm,'')
     .replace(/(?:[ \t]*\r?\n){2,}([ \t]*<\/head>)/,'\n$1')
     .replace(/((?:components-bundle|site-checker|company-(?:details|services|packages|shared)|modems-(?:index|details|shared)|data)(?:\.min)?\.js\?v=)[0-9.]+/g,'$1'+version);
-  if (allowed && adId) {
+  if (allowed && adId === 'ca-pub-5795447491202357') {
     const tags=['  <meta name="ct-editorial-ads" content="'+adId+'">'];
-    if(gaId) tags.push('  <meta name="ct-analytics" content="'+gaId+'">');
+    if(reviewed[route] && gaId === 'G-932W653JW8') tags.push('  <meta name="ct-analytics" content="'+gaId+'">');
     html=html.replace(/^[ \t]*<\/head>/mi,tags.join('\n')+'\n$&');
   }
   if(!/<link\b[^>]*\brel=["'](?:shortcut )?icon["']/i.test(html)) {

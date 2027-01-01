@@ -803,7 +803,7 @@
   </url>
   <url>
     <loc>https://connecttag.org/blog/how-to-check-yemen-4g-balance</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -2580,6 +2580,12 @@
       <image:loc>https://connecttag.org/upload/offline-gps-yemen-emergency-guide.webp</image:loc>
       <image:title>هل يعمل الـ GPS في الهاتف بدون إنترنت أو تغطية أبراج؟ الدليل العملي للملاحة البرية في الطرق الطويلة ودليل أرقام الطوارئ والخدمات في اليمن</image:title>
     </image:image>
+  </url>
+  <url>
+    <loc>https://connecttag.org/delete-account</loc>
+  </url>
+  <url>
+    <loc>https://connecttag.org/company/projects/apps/amanah/delete-data</loc>
   </url>
   <url><loc>https://connecttag.org/tools/telecom/company/details?slug=sabafon</loc></url>
   <url><loc>https://connecttag.org/tools/telecom/company/details?slug=y-yemen</loc></url>

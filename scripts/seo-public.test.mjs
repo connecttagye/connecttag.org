@@ -63,7 +63,7 @@ test('Known detail routes render consistently and missing identifiers are handle
 });
 
 test('Optional services stay off in CMP regions and when the country is unknown',async()=>{
-  for(const country of ['DE','FR','IS','NO','GB','CH','XX',undefined,'T1','']) {
+  for(const country of ['DE','FR','IS','NO','GB','CH','XX','ZZ','AA','EU','XK',undefined,'T1','']) {
     const response=await request('/privacy/ads-eligibility',{country});
     assert.notEqual(response.status,204);
     assert.match(response.headers.get('cache-control'),/no-store/);
