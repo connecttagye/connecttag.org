@@ -183,6 +183,13 @@ class SiteCheckerApp {
         const params = new URLSearchParams(window.location.search);
         const queryUrl = params.get('url');
         const input = document.getElementById('siteUrl');
+        // Honor existing deep links without carrying visitor data into the next URL.
+        try { localStorage.removeItem('last_seo_url'); } catch {}
+        if (params.has('url') && window.history?.replaceState) {
+            params.delete('url');
+            const rest = params.toString();
+            window.history.replaceState(window.history.state, '', window.location.pathname + (rest ? '?' + rest : '') + window.location.hash);
+        }
 
         if (queryUrl && input) {
             input.value = queryUrl;
@@ -190,10 +197,6 @@ class SiteCheckerApp {
             return;
         }
 
-        const lastUrl = localStorage.getItem('last_seo_url');
-        if (lastUrl && input) {
-            input.value = lastUrl;
-        }
     }
 
     updateToolUI() {
@@ -224,8 +227,6 @@ class SiteCheckerApp {
     }
 
     selectTool(tool) {
-        const currentInput = document.getElementById('siteUrl')?.value;
-        if (currentInput) localStorage.setItem('last_seo_url', currentInput);
 
         this.currentTool = tool;
         this.updateToolUI();
@@ -351,7 +352,6 @@ class SiteCheckerApp {
                 window.showToast?.('صيغة الرابط المدخل غير صحيحة', 'error');
                 return;
             }
-            localStorage.setItem('last_seo_url', urlInput);
         } else {
             if (!htmlInput.trim()) {
                 window.showToast?.('يرجى لصق كود HTML أولاً لإجراء التحليل', 'warn');

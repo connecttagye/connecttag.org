@@ -649,14 +649,8 @@ const ModemApp = (function() {
         if (catParts.length > 0) {
             headerLines.push(`📂 الفئة: ${catParts.join(' • ')}`);
         }
-        const priceVal = Number(item.price?.currentValue || 0);
-        if (priceVal > 0) {
-            const formattedAmount = Math.round(priceVal).toLocaleString('en-US');
-            const rawCurr = String(item.price?.currency || '').trim().toUpperCase();
-            const currLabel = (!rawCurr || rawCurr === 'RYE' || rawCurr === 'YER' || rawCurr === 'ريال') ? 'ريال يمني' : rawCurr;
-            const notePart = item.price?.note ? ` (${String(item.price.note).trim()})` : '';
-            headerLines.push(`💰 السعر التقريبي: ${formattedAmount} ${currLabel}${notePart}`);
-        }
+        const referencePrice = formatReferencePrice(item.price);
+        if (referencePrice) headerLines.push(`💰 السعر التقريبي: ${referencePrice}`);
         if (headerLines.length > 0) sections.push(headerLines.join('\n'));
 
         // 2. Summary
@@ -761,24 +755,33 @@ const ModemApp = (function() {
 
         // 9. Footer
         const slugUrl = item.slug
-            ? `https://connecttag.org/tools/telecom/modems/details.html?slug=${encodeURIComponent(item.slug)}`
+            ? `https://connecttag.org/tools/telecom/modems/details?slug=${encodeURIComponent(item.slug)}`
             : 'https://connecttag.org/tools/telecom/modems/';
         sections.push(`━━━━━━━━━━━━━━\nعبر دليل مودمات الفورجي - كونكت تاق\n${slugUrl}`);
 
         return sections.join('\n\n').trim();
     }
 
+    function formatReferencePrice(price) {
+        const amount = Number(price?.currentValue);
+        const currency = String(price?.currency || '').trim().toUpperCase();
+        if (!Number.isFinite(amount) || amount <= 0 || !currency) return '';
+        const label = ['RYE', 'YER', 'ريال'].includes(currency) ? 'ريال يمني' : currency;
+        const note = String(price.note || '').trim();
+        return `${amount.toLocaleString('en-US')} ${label}${note ? ' (' + note + ')' : ''}`;
+    }
+
     function translateRole(role) {
         const r = String(role || '').trim();
-        if (!r) return 'الوكيل المعتمد';
+        if (!r) return 'جهة مرتبطة بالجهاز';
         const map = {
-            'ISP': 'مزود خدمة الإنترنت الرسمي',
+            'ISP': 'مزود خدمة الإنترنت',
             'Manufacturer': 'الشركة المصنّعة',
-            'Importer': 'المستورد المعتمد',
-            'Distributor': 'الموزع المعتمد',
+            'Importer': 'المستورد',
+            'Distributor': 'الموزع',
             'Owner': 'مالك العلامة التجارية',
-            'التاجر': 'الوكيل / التاجر المعتمد',
-            'مزود': 'المزود الرسمي'
+            'التاجر': 'التاجر',
+            'مزود': 'المزود'
         };
         return map[r] || r;
     }
@@ -786,6 +789,7 @@ const ModemApp = (function() {
     return {
         apiUrl: API_URL,
         cacheKey: CACHE_KEY,
+        formatReferencePrice,
         escapeHtml: escapeHtml,
         normalizeModemUrl: normalizeModemUrl,
         extractModemHost: extractModemHost,
@@ -930,6 +934,14 @@ const ModemApp = (function() {
                 return name.slice(0, name.length - firstToken.length).trim() + ' ' + model;
             }
             return `${name} ${model}`.trim();
+        },
+
+        // Reused by the local SEO build. Keep setup details out of search snippets.
+        describeModem: function(item) {
+            const name = this.formatDisplayName(item);
+            const specs = (item.attributes || []).filter(a => a?.name && (a.displayValue || a.value))
+                .slice(0, 3).map(a => `${a.name} ${a.displayValue || a.value}`).join('، ');
+            return this.cleanMetaText([name, item.category, specs].filter(Boolean).join('، '));
         },
 
         /**

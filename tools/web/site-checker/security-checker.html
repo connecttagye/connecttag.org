@@ -93,10 +93,10 @@
 <link rel="stylesheet" href="https://connecttag.org/tools/web/site-checker/site-checker.css?v=1.1.60">
 <link rel="stylesheet" href="https://connecttag.org/assets/css/fontawesome.min.css?v=1.1.60">
 
-<script src="https://connecttag.org/assets/js/components/components-bundle.js?v=1.1.60" defer></script>
+<script src="https://connecttag.org/assets/js/components/components-bundle.js?v=1.1.61" defer></script>
 <script src="https://connecttag.org/assets/js/components/site-toast.js?v=1.1.60" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
-<script type="module" src="https://connecttag.org/tools/web/site-checker/site-checker.js?v=1.1.60" defer></script>
+<script type="module" src="https://connecttag.org/tools/web/site-checker/site-checker.js?v=1.1.61" defer></script>
 
   <!-- PWA & Mobile Optimization Tags -->
   <link rel="icon" href="https://connecttag.org/favicon.webp" type="image/webp">
@@ -106,26 +106,6 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <!-- Google Consent Mode v2 (Default State before AdSense) -->
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { window.dataLayer.push(arguments); }
-    if (!window.__CT_CONSENT_INITIALIZED__) {
-      window.__CT_CONSENT_INITIALIZED__ = true;
-      var savedChoice = null;
-      try { savedChoice = localStorage.getItem('ct_cookie_accepted'); } catch (e) {}
-      var granted = savedChoice === 'true' ? 'granted' : 'denied';
-      gtag('consent', 'default', {
-        'ad_storage': granted,
-        'ad_user_data': granted,
-        'ad_personalization': granted,
-        'analytics_storage': granted,
-        'wait_for_update': 500
-      });
-    }
-  </script>
-  <!-- Google AdSense -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5795447491202357" crossorigin="anonymous"></script>
 </head>
 <body data-theme="light">
 <site-toast></site-toast>

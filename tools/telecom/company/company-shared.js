@@ -21,7 +21,8 @@ const CompanyApp = (function() {
             slug: 'you',
             name: 'You',
             arName: 'يو',
-            arDescription: 'يو للاتصالات هي الشركة الرائدة في تقديم خدمات الجيل الرابع في اليمن.',
+            arDescription: 'تقدّم الشركة اليمنية العُمانية المتحدة للاتصالات خدمات الهاتف المحمول تحت اسم يو (YOU). تبدأ أرقام شبكتها في اليمن بالرمز 73.',
+            guideAnchor: 'you-telecom-codes',
             logo: 'https://cdn.connecttag.app/image/logo/telecom/you.svg',
             website: 'https://www.you.com.ye',
             email: 'info@you.com.ye',
@@ -36,7 +37,8 @@ const CompanyApp = (function() {
             slug: 'sabafon',
             name: 'Sabafone',
             arName: 'سبأفون',
-            arDescription: 'سبأفون أول شركة للهاتف النقال في اليمن.',
+            arDescription: 'تقدّم سبأفون خدمات الهاتف المحمول والإنترنت في اليمن. تبدأ أرقام شبكتها بالرمز 71.',
+            guideAnchor: 'sabafon-codes',
             logo: 'https://cdn.connecttag.app/image/logo/telecom/sabafon.svg',
             website: 'https://www.sabafon.com.ye',
             email: 'info@sabafon.com.ye',
@@ -50,7 +52,8 @@ const CompanyApp = (function() {
             slug: 'yemen-mobile',
             name: 'Yemen Mobile',
             arName: 'يمن موبايل',
-            arDescription: 'يمن موبايل المشغل الوطني لخدمات الاتصالات باليمن.',
+            arDescription: 'تقدّم يمن موبايل خدمات الهاتف المحمول والإنترنت في اليمن. تبدأ أرقام شبكتها بالرمزين 77 و78.',
+            guideAnchor: 'yemen-mobile-codes',
             logo: 'https://cdn.connecttag.app/image/logo/telecom/yemen-mobile.svg',
             website: 'https://www.yemenmobile.com.ye',
             email: 'info@yemenmobile.com.ye',
@@ -64,7 +67,8 @@ const CompanyApp = (function() {
             slug: 'y-yemen',
             name: 'Y',
             arName: 'واي',
-            arDescription: 'شركة واي للاتصالات وخدمات متطورة للهاتف النقال.',
+            arDescription: 'واي تيليكوم (Y Telecom) شركة اتصالات للهاتف المحمول في اليمن. تبدأ أرقام شبكتها بالرمز 70.',
+            guideAnchor: 'y-telecom-codes',
             logo: 'https://cdn.connecttag.app/image/logo/telecom/y.svg',
             website: 'https://www.y-yemen.com',
             email: 'info@y-yemen.com',
@@ -76,7 +80,8 @@ const CompanyApp = (function() {
             slug: 'yemen-telecom',
             name: 'Yemen Telecom',
             arName: 'الاتصالات اليمنية',
-            arDescription: 'المؤسسة العامة للاتصالات اليمنية.',
+            arDescription: 'تقدّم المؤسسة العامة للاتصالات في اليمن خدمات الهاتف الثابت والإنترنت، ومنها يمن نت ويمن فورجي.',
+            guideAnchor: 'yemen-telecom-ptc',
             logo: 'https://cdn.connecttag.app/image/logo/telecom/yemen-telecom.webp',
             website: 'https://ptc.gov.ye',
             email: 'info@ptc.gov.ye',
@@ -95,7 +100,8 @@ const CompanyApp = (function() {
             const idStr = String(c.id || '').toUpperCase();
             return {
                 ...c,
-                slug: c.slug || SLUG_MAP[idStr] || String(c.id || '').toLowerCase().replace(/_/g, '-')
+                slug: SLUG_MAP[idStr] || c.slug || String(c.id || '').toLowerCase().replace(/_/g, '-'),
+                sourceSlug: c.sourceSlug || c.slug
             };
         });
     }
@@ -120,6 +126,7 @@ const CompanyApp = (function() {
             const normTarget = normalizeKey(rawTarget);
             return list.find(c =>
                 normalizeKey(c.slug) === normTarget ||
+                (c.sourceSlug && normalizeKey(c.sourceSlug) === normTarget) ||
                 normalizeKey(c.id) === normTarget ||
                 normalizeKey(c.name) === normTarget
             ) || null;

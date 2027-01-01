@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://connecttag.org/</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -193,7 +193,7 @@
   </url>
   <url>
     <loc>https://connecttag.org/company/projects/apps/soor-net/</loc>
-    <lastmod>2026-09-02</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -862,16 +862,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://connecttag.org/company/support/order</loc>
-    <lastmod>2026-09-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <image:image>
-      <image:loc>https://connecttag.org/assets/img/covers/order-service-cover.webp</image:loc>
-      <image:title>طلب خدمة أو منتج - كونكت تاق</image:title>
-    </image:image>
-  </url>
-  <url>
     <loc>https://connecttag.org/contact</loc>
     <lastmod>2026-08-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -883,7 +873,7 @@
   </url>
   <url>
     <loc>https://connecttag.org/privacy-policy</loc>
-    <lastmod>2026-08-17</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
     <image:image>
@@ -953,7 +943,7 @@
   </url>
   <url>
     <loc>https://connecttag.org/tools/telecom/modems/</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -973,7 +963,7 @@
   </url>
   <url>
     <loc>https://connecttag.org/tools/telecom/company/</loc>
-    <lastmod>2026-08-17</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -1952,46 +1942,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://connecttag.org/tools/telecom/company/details</loc>
-    <lastmod>2026-10-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://connecttag.org/assets/img/covers/telecom-company-details-cover.webp</image:loc>
-      <image:title>تفاصيل الشركة - دليل الاتصالات - كونكت تاق</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://connecttag.org/tools/telecom/company/packages</loc>
-    <lastmod>2026-10-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://connecttag.org/assets/img/covers/telecom-packages-cover.webp</image:loc>
-      <image:title>باقات وعروض الاتصالات والإنترنت - كونكت تاق</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://connecttag.org/tools/telecom/company/services</loc>
-    <lastmod>2026-10-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://connecttag.org/assets/img/covers/telecom-services-ussd-cover.webp</image:loc>
-      <image:title>أكواد ومواقع الخدمات - كونكت تاق</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://connecttag.org/tools/telecom/modems/details</loc>
-    <lastmod>2026-10-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://connecttag.org/assets/img/covers/modem-details-cover.webp</image:loc>
-      <image:title>تفاصيل المودم - دليل يمن فورجي - كونكت تاق</image:title>
-    </image:image>
-  </url>
-  <url>
     <loc>https://connecttag.org/company/projects/apps/soor-defender/</loc>
     <lastmod>2026-10-30</lastmod>
     <changefreq>monthly</changefreq>
@@ -2631,4 +2581,43 @@
       <image:title>هل يعمل الـ GPS في الهاتف بدون إنترنت أو تغطية أبراج؟ الدليل العملي للملاحة البرية في الطرق الطويلة ودليل أرقام الطوارئ والخدمات في اليمن</image:title>
     </image:image>
   </url>
+  <url><loc>https://connecttag.org/tools/telecom/company/details?slug=sabafon</loc></url>
+  <url><loc>https://connecttag.org/tools/telecom/company/details?slug=y-yemen</loc></url>
+  <url><loc>https://connecttag.org/tools/telecom/company/details?slug=yemen-mobile</loc></url>
+  <url><loc>https://connecttag.org/tools/telecom/company/details?slug=yemen-telecom</loc></url>
+  <url><loc>https://connecttag.org/tools/telecom/company/details?slug=you</loc></url>
+  <url><loc>https://connecttag.org/tools/telecom/modems/details?slug=alcatel-am3100u</loc></url>
+  <url><loc>https://connecttag.org/tools/telecom/modems/details?slug=cool-4g</loc></url>
+  <url><loc>https://connecttag.org/tools/telecom/modems/details?slug=digital-smart-ds-01</loc></url>
+  <url><loc>https://connecttag.org/tools/telecom/modems/details?slug=falcon-4g-l818a</loc></url>
+  <url><loc>https://connecttag.org/tools/telecom/modems/details?slug=hl-550a</loc></url>
+  <url><loc>https://connecttag.org/tools/telecom/modems/details?slug=huawei-b535-932a</loc></url>
+  <url><loc>https://connecttag.org/tools/telecom/modems/details?slug=jeep-4g</loc></url>
+  <url><loc>https://connecttag.org/tools/telecom/modems/details?slug=jetpack-4g-mf836z</loc></url>
+  <url><loc>https://connecttag.org/tools/telecom/modems/details?slug=olax-4g-mf982</loc></url>
+  <url><loc>https://connecttag.org/tools/telecom/modems/details?slug=olax-4g-mt80</loc></url>
+  <url><loc>https://connecttag.org/tools/telecom/modems/details?slug=olax-pro-4g-mt80pro</loc></url>
+  <url><loc>https://connecttag.org/tools/telecom/modems/details?slug=opera-4g</loc></url>
+  <url><loc>https://connecttag.org/tools/telecom/modems/details?slug=sam-4g-m50</loc></url>
+  <url><loc>https://connecttag.org/tools/telecom/modems/details?slug=sam-4g-m50-pro</loc></url>
+  <url><loc>https://connecttag.org/tools/telecom/modems/details?slug=sari3-mf937</loc></url>
+  <url><loc>https://connecttag.org/tools/telecom/modems/details?slug=star-speed</loc></url>
+  <url><loc>https://connecttag.org/tools/telecom/modems/details?slug=star-speed-b50pro</loc></url>
+  <url><loc>https://connecttag.org/tools/telecom/modems/details?slug=unifi-4g</loc></url>
+  <url><loc>https://connecttag.org/tools/telecom/modems/details?slug=vortex-4g-cat6</loc></url>
+  <url><loc>https://connecttag.org/tools/telecom/modems/details?slug=vortex-4g-m2</loc></url>
+  <url><loc>https://connecttag.org/tools/telecom/modems/details?slug=vortex-4g-m3</loc></url>
+  <url><loc>https://connecttag.org/tools/telecom/modems/details?slug=vortex-4g-m4</loc></url>
+  <url><loc>https://connecttag.org/tools/telecom/modems/details?slug=vortex-4g-m47</loc></url>
+  <url><loc>https://connecttag.org/tools/telecom/modems/details?slug=wego-4g-l825a</loc></url>
+  <url><loc>https://connecttag.org/tools/telecom/modems/details?slug=zle-s90-cat6</loc></url>
+  <url><loc>https://connecttag.org/tools/telecom/modems/details?slug=zlt-m32</loc></url>
+  <url><loc>https://connecttag.org/tools/telecom/modems/details?slug=zlt-m60a</loc></url>
+  <url><loc>https://connecttag.org/tools/telecom/modems/details?slug=zlt-m60m</loc></url>
+  <url><loc>https://connecttag.org/tools/telecom/modems/details?slug=zlt-m90</loc></url>
+  <url><loc>https://connecttag.org/tools/telecom/modems/details?slug=zlt-m90-pro</loc></url>
+  <url><loc>https://connecttag.org/tools/telecom/modems/details?slug=zlt-s25</loc></url>
+  <url><loc>https://connecttag.org/tools/telecom/modems/details?slug=zte-mf268</loc></url>
+  <url><loc>https://connecttag.org/tools/telecom/modems/details?slug=zte-mf293n</loc></url>
+  <url><loc>https://connecttag.org/tools/telecom/modems/details?slug=zte-nubia-4g</loc></url>
 </urlset>

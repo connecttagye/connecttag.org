@@ -137,7 +137,7 @@
   <link rel="stylesheet" href="https://connecttag.org/assets/css/fontawesome.min.css?v=1.1.60">
   <link rel="stylesheet" href="https://connecttag.org/assets/css/shared-styles.css?v=1.1.60">
 
-  <script src="https://connecttag.org/assets/js/components/components-bundle.js?v=1.1.60" defer></script>
+  <script src="https://connecttag.org/assets/js/components/components-bundle.js?v=1.1.61" defer></script>
   <script src="https://connecttag.org/assets/js/components/blog-bundle.js?v=1.1.60" defer></script>
 
   <style>
@@ -189,47 +189,8 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-932W653JW8"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-932W653JW8');
-  </script>
-  <script>
-    if (typeof gtag === 'function') {
-      var savedChoice = null;
-      try { savedChoice = localStorage.getItem('ct_cookie_accepted'); } catch (e) {}
-      var granted = savedChoice === 'true' ? 'granted' : 'denied';
-      gtag('consent', 'default', {
-        'ad_storage': granted,
-        'ad_user_data': granted,
-        'ad_personalization': granted,
-        'analytics_storage': granted,
-        'wait_for_update': 500
-      });
-    }
-  </script>
-  <!-- Google Consent Mode v2 (Default State before AdSense) -->
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { window.dataLayer.push(arguments); }
-    if (!window.__CT_CONSENT_INITIALIZED__) {
-      window.__CT_CONSENT_INITIALIZED__ = true;
-      var savedChoice = null;
-      try { savedChoice = localStorage.getItem('ct_cookie_accepted'); } catch (e) {}
-      var granted = savedChoice === 'true' ? 'granted' : 'denied';
-      gtag('consent', 'default', {
-        'ad_storage': granted,
-        'ad_user_data': granted,
-        'ad_personalization': granted,
-        'analytics_storage': granted,
-        'wait_for_update': 500
-      });
-    }
-  </script>
-  <!-- Google AdSense -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5795447491202357" crossorigin="anonymous"></script>
+  <meta name="ct-editorial-ads" content="ca-pub-5795447491202357">
+  <meta name="ct-analytics" content="G-932W653JW8">
 </head>
 <body data-target="#navbar-main">
 

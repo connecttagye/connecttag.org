@@ -940,28 +940,8 @@
   <link rel="stylesheet" href="assets/css/fontawesome.min.css?v=1.1.60" media="print" onload="var l=this;requestAnimationFrame(function(){setTimeout(function(){l.media='all'},0)})">
   <noscript><link rel="stylesheet" href="assets/css/fontawesome.min.css?v=1.1.60"></noscript>
 
-  <script src="assets/js/components/components-bundle.js?v=1.1.60" data-cfasync="false" defer></script>
-
-  <!-- Google Consent Mode v2 (Default State before AdSense) -->
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { window.dataLayer.push(arguments); }
-    if (!window.__CT_CONSENT_INITIALIZED__) {
-      window.__CT_CONSENT_INITIALIZED__ = true;
-      var savedChoice = null;
-      try { savedChoice = localStorage.getItem('ct_cookie_accepted'); } catch (e) {}
-      var granted = savedChoice === 'true' ? 'granted' : 'denied';
-      gtag('consent', 'default', {
-        'ad_storage': granted,
-        'ad_user_data': granted,
-        'ad_personalization': granted,
-        'analytics_storage': granted,
-        'wait_for_update': 500
-      });
-    }
-  </script>
-  <!-- Google AdSense -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5795447491202357" crossorigin="anonymous"></script>
+  <script src="assets/js/components/components-bundle.js?v=1.1.61" data-cfasync="false" defer></script>
+  <meta name="ct-editorial-ads" content="ca-pub-5795447491202357">
 </head>
 <body data-spy="scroll" data-target="#navbar-main" data-offset="100">
 
@@ -1059,6 +1039,7 @@
         <p>كونكت تاق هي شركة رائدة في تقديم الحلول البرمجية والأنظمة المحاسبية المتكاملة. نحن نجمع بين الخبرة التقنية والإبداع الفني لنقدم خدمات تصميم وتسويق رقمي تلبي تطلعات عملائنا في اليمن والمنطقة العربية بكفاءة واحترافية عالية.</p>
         <div style="margin-top: 20px;">
           <a href="https://connecttag.org/company/our-company" class="btn btn-lg" aria-label="اقرأ المزيد عن شركة كونكت تاق" style="background: #0052cc; color: #fff; border-radius: 30px; padding: 10px 40px; box-shadow: 0 4px 15px rgba(0, 82, 204, 0.3);">اقرأ المزيد</a>
+          <a href="/about" class="btn btn-lg">دليل استخدام الموقع</a>
         </div>
       </div>
     </div>
@@ -1225,7 +1206,7 @@
 
         <div class="row" style="margin-top: 30px;">
             <div class="col-lg-12">
-                <a href="https://connecttag.org/store/products" class="btn btn-lg btn-gradient">
+                <a href="https://connecttag.org/store/" class="btn btn-lg btn-gradient">
                     <span>اكتشف جميع منتجاتنا</span>
                     <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
                 </a>

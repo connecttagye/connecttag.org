@@ -145,7 +145,7 @@ document.addEventListener('DOMContentLoaded', function() {
                              onerror="this.onerror=null;this.src='${backupImg}';">
                     </div>
                     <div class="content">
-                        <span class="category">${item.category || 'مودم 4G'} · ${item.brand || 'Yemen 4G'}</span>
+                        <span class="category">${ModemApp.escapeHtml([item.category, item.brand].filter(Boolean).join(' · '))}</span>
                         <h2>${displayName}</h2>
                         <p class="short-desc">${shortSummary}</p>
                         <a href="details?slug=${targetSlug}" class="btn-view-details">

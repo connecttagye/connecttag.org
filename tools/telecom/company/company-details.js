@@ -1,26 +1,17 @@
 document.addEventListener('DOMContentLoaded', function() {
     function setNoIndex() {
-        if (!document.querySelector('meta[name="robots"]')) {
-            const m = document.createElement('meta');
-            m.name = 'robots';
-            m.content = 'noindex';
-            document.head.appendChild(m);
+        let robots = document.querySelector('meta[name="robots"]');
+        if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
         }
-    }
-
-    function loadAdSenseOnce() {
-        if (!document.querySelector('script[src*="adsbygoogle.js"]')) {
-            const s = document.createElement('script');
-            s.async = true;
-            s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5795447491202357';
-            s.crossOrigin = 'anonymous';
-            document.head.appendChild(s);
-        }
+        robots.content = 'noindex, follow';
     }
 
     const params = CompanyApp.getQueryParams();
     const querySlug = params.get('slug');
-    const queryId = params.get('id');
+    const queryId = params.get('companyId') || params.get('id');
 
     if (!querySlug && !queryId) {
         setNoIndex();
@@ -49,7 +40,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function renderDetails(c) {
         const displayName = c.arName || c.name || 'تفاصيل الشركة';
-        const displayDesc = c.arDescription || c.description || `استعرض كافة خدمات وأكواد وباقات شركة ${displayName} في اليمن.`;
+        const displayDesc = c.arDescription || c.description || `خدمات وأكواد وباقات شركة ${displayName} في اليمن.`;
         const canonicalHref = c.slug
             ? `https://connecttag.org/tools/telecom/company/details?slug=${encodeURIComponent(c.slug)}`
             : (c.id ? `https://connecttag.org/tools/telecom/company/details?id=${encodeURIComponent(c.id)}` : window.location.href);
@@ -145,7 +136,6 @@ document.addEventListener('DOMContentLoaded', function() {
         updateSEO(displayName, displayDesc, c.logo, c);
         document.getElementById('loading-screen').style.display = 'none';
         document.getElementById('company-content').style.display = 'block';
-        loadAdSenseOnce();
     }
 
     function updateSEO(name, desc, logo, c) {
@@ -153,7 +143,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const currentUrl = c && c.slug
             ? `https://connecttag.org/tools/telecom/company/details?slug=${encodeURIComponent(c.slug)}`
             : (c && c.id ? `https://connecttag.org/tools/telecom/company/details?id=${encodeURIComponent(c.id)}` : window.location.href);
-        const logoUrl = logo || 'https://connecttag.org/assets/img/about/connect-tag-team.webp';
+        const logoUrl = logo || 'https://connecttag.org/assets/img/covers/telecom-company-details-cover.webp';
 
         document.getElementById('meta-description')?.setAttribute('content', desc);
         document.getElementById('canonical-url')?.setAttribute('href', currentUrl);
@@ -169,12 +159,17 @@ document.addEventListener('DOMContentLoaded', function() {
         document.querySelector('meta[name="twitter:image"]')?.setAttribute('content', logoUrl);
 
         const schemaData = {
-            "@context": "https://schema.org/",
-            "@type": "Organization",
-            "name": name,
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "name": pageTitle,
             "url": currentUrl,
-            "logo": logoUrl,
-            "description": desc
+            "description": desc,
+            "about": {
+                "@type": "Organization",
+                "name": name,
+                ...(c.website ? { "url": c.website } : {}),
+                ...(logo ? { "logo": logo } : {})
+            }
         };
         const schemaEl = document.getElementById('schema-org');
         if (schemaEl) schemaEl.textContent = JSON.stringify(schemaData);

@@ -12,7 +12,7 @@ const ROOT_DIR = path.join(__dirname, '../');
 const configPath = path.join(__dirname, 'version.json');
 const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
 const VERSION = config.version;
-const CACHE_NAME = config.cache_version;
+const CACHE_NAME = config.sw_cache;
 
 function getAllFiles(dirPath, arrayOfFiles) {
     const files = fs.readdirSync(dirPath);

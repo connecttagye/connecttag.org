@@ -76,7 +76,7 @@ class SiteFooter extends HTMLElement {
             </p>
             
             <ul class="ct-footer-legal-links">
-              <li><a href="${baseUrl}/privacy-policy">سياسة الخصوصية</a></li>
+              <li><a href="${baseUrl}/privacy-policy">سياسة الخصوصية</a></li><li><button type="button" data-ct-privacy style="font:inherit;color:inherit;text-decoration:underline;background:none;border:0;cursor:pointer;padding:0">إعدادات الخصوصية</button></li>
               <li><a href="${baseUrl}/terms-of-use">اتفاقية الاستخدام</a></li>
               <li><a href="${baseUrl}/company/support/order">طلب خدمة</a></li>
               <li><a href="${baseUrl}/contact">الدعم الفني</a></li>

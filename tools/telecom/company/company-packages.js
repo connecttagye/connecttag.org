@@ -1,21 +1,12 @@
 document.addEventListener('DOMContentLoaded', function() {
     function setNoIndex() {
-        if (!document.querySelector('meta[name="robots"]')) {
-            const m = document.createElement('meta');
-            m.name = 'robots';
-            m.content = 'noindex';
-            document.head.appendChild(m);
+        let robots = document.querySelector('meta[name="robots"]');
+        if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
         }
-    }
-
-    function loadAdSenseOnce() {
-        if (!document.querySelector('script[src*="adsbygoogle.js"]')) {
-            const s = document.createElement('script');
-            s.async = true;
-            s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5795447491202357';
-            s.crossOrigin = 'anonymous';
-            document.head.appendChild(s);
-        }
+        robots.content = 'noindex, follow';
     }
 
     const params = CompanyApp.getQueryParams();
@@ -53,7 +44,6 @@ document.addEventListener('DOMContentLoaded', function() {
             allCompanyPackages = allPackages.filter(p => String(p.companyId) === String(currentCompany.id));
             updateSEOAndSchema(currentCompany, allCompanyPackages);
             applyFilter();
-            loadAdSenseOnce();
             rendered = true;
         }
     }
@@ -63,7 +53,9 @@ document.addEventListener('DOMContentLoaded', function() {
         currentCompany = CompanyApp.findCompany ? CompanyApp.findCompany(companies, params) : companies.find(c => (queryCompanyId && String(c.id) === String(queryCompanyId)) || (querySlug && c.slug === querySlug));
 
         if (!currentCompany) {
-            if (!rendered && !instantComp) {
+            if (!rendered && instantComp) {
+                showError('تعذر تحميل القائمة. راجع صفحة الشركة أو أعد المحاولة لاحقًا.');
+            } else if (!rendered) {
                 setNoIndex();
                 CompanyApp.showToast('عذراً، الشركة غير موجودة');
                 setTimeout(() => { window.location.href = './'; }, 1500);
@@ -78,7 +70,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
         updateSEOAndSchema(currentCompany, allCompanyPackages);
         applyFilter();
-        loadAdSenseOnce();
     }, msg => {
         if (!rendered) showError(msg);
     }, rendered);
@@ -148,6 +139,11 @@ document.addEventListener('DOMContentLoaded', function() {
         renderPackages(filtered);
     }
 
+    function packagePrice(p) {
+        const amount = Number(p.price);
+        return Number.isFinite(amount) && amount > 0 ? amount.toLocaleString() : '';
+    }
+
     function renderPackages(packages) {
         listContainer.innerHTML = '';
         if (packages.length === 0) {
@@ -155,8 +151,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 <div class="col-12" style="grid-column: 1 / -1;">
                     <div class="empty-state">
                         <i class="fa-solid fa-box-open fa-3x"></i>
-                        <h3>لا توجد باقات متوفرة حالياً</h3>
-                        <p class="text-muted">لم يتم العثور على أي باقات مطابقة لعملية البحث.</p>
+                        <h3>${currentSearch ? 'لا توجد باقات مطابقة للبحث' : 'لم ترد باقات لهذه الشركة في الدليل'}</h3>
+                        <p class="text-muted">${currentSearch ? 'جرّب عبارة بحث أخرى.' : 'راجع موقع الشركة لمعرفة عروضها الحالية.'}</p>
                     </div>
                 </div>
             `;
@@ -165,8 +161,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
         packages.forEach(p => {
             const title = p.arTitle || p.title || 'باقة إنترنت';
-            const price = Number(p.price || 0).toLocaleString();
-            const duration = p.duration ? `صلاحية ${p.duration}` : 'صلاحية محددة';
+            const price = packagePrice(p);
+            const duration = p.duration ? `صلاحية ${p.duration}` : 'لم تُذكر الصلاحية';
             const code = p.codeActivate || '-';
             const dialCode = encodeURIComponent(code);
 
@@ -175,8 +171,8 @@ document.addEventListener('DOMContentLoaded', function() {
             card.innerHTML = `
                 <div class="pkg-title">${title}</div>
                 <div class="pkg-price-wrap">
-                    <div class="pkg-price">${price}</div>
-                    <span class="pkg-currency">ريال يمني</span>
+                    <div class="pkg-price">${price || 'السعر غير مذكور'}</div>
+                    ${price ? '<span class="pkg-currency">ريال يمني</span>' : ''}
                 </div>
                 <div class="pkg-duration">
                     <i class="fa-regular fa-calendar-check"></i> ${duration}
@@ -204,11 +200,11 @@ document.addEventListener('DOMContentLoaded', function() {
     function updateSEOAndSchema(comp, packages) {
         const compName = comp.arName || comp.name || 'الشركة';
         const pageTitle = `باقات وعروض ${compName} - الأسعار وأكواد التفعيل | كونكت تاق`;
-        const pageDesc = `دليل كافة باقات الإنترنت والمكالمات لشركة ${compName}. الأسعار، الصلاحية، وأكواد التفعيل المباشرة.`;
+        const pageDesc = `ابحث في باقات ${compName} حسب الاسم أو السعر أو الصلاحية، وراجع شروط الباقة قبل استخدام كود التفعيل.`;
         const currentUrl = comp.slug
             ? `https://connecttag.org/tools/telecom/company/packages?slug=${encodeURIComponent(comp.slug)}`
             : `https://connecttag.org/tools/telecom/company/packages?companyId=${encodeURIComponent(comp.id)}`;
-        const logoUrl = comp.logo || 'https://connecttag.org/assets/img/about/connect-tag-team.webp';
+        const logoUrl = comp.logo || 'https://connecttag.org/assets/img/covers/telecom-packages-cover.webp';
 
         document.title = pageTitle;
         document.getElementById('meta-description')?.setAttribute('content', pageDesc);
@@ -224,6 +220,18 @@ document.addEventListener('DOMContentLoaded', function() {
         document.querySelector('meta[name="twitter:url"]')?.setAttribute('content', currentUrl);
         document.querySelector('meta[name="twitter:image"]')?.setAttribute('content', logoUrl);
 
+        const schemaEl = document.getElementById('schema-packages');
+        if (!schemaEl) return;
+        if (!packages.length) {
+            schemaEl.textContent = JSON.stringify({
+                '@context': 'https://schema.org',
+                '@type': 'WebPage',
+                name: pageTitle,
+                url: currentUrl,
+                description: pageDesc
+            });
+            return;
+        }
         const schemaData = {
             "@context": "https://schema.org/",
             "@type": "ItemList",
@@ -233,11 +241,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 "@type": "ListItem",
                 "position": index + 1,
                 "name": p.arTitle || p.title,
-                "description": `السعر: ${p.price} ريال - ${p.duration || ''}`
+                "description": [packagePrice(p) && `${packagePrice(p)} ريال يمني`, p.duration].filter(Boolean).join(' - ')
             }))
         };
-        const schemaEl = document.getElementById('schema-packages');
-        if (schemaEl) schemaEl.textContent = JSON.stringify(schemaData);
+        schemaEl.textContent = JSON.stringify(schemaData);
     }
 
     window.copyText = function(text) {

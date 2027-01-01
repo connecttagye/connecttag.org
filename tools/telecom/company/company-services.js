@@ -1,21 +1,12 @@
 document.addEventListener('DOMContentLoaded', function() {
     function setNoIndex() {
-        if (!document.querySelector('meta[name="robots"]')) {
-            const m = document.createElement('meta');
-            m.name = 'robots';
-            m.content = 'noindex';
-            document.head.appendChild(m);
+        let robots = document.querySelector('meta[name="robots"]');
+        if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
         }
-    }
-
-    function loadAdSenseOnce() {
-        if (!document.querySelector('script[src*="adsbygoogle.js"]')) {
-            const s = document.createElement('script');
-            s.async = true;
-            s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5795447491202357';
-            s.crossOrigin = 'anonymous';
-            document.head.appendChild(s);
-        }
+        robots.content = 'noindex, follow';
     }
 
     const params = CompanyApp.getQueryParams();
@@ -53,7 +44,6 @@ document.addEventListener('DOMContentLoaded', function() {
             allCompanyServices = allServices.filter(s => String(s.companyId) === String(currentCompany.id));
             updateSEOAndSchema(currentCompany, allCompanyServices);
             applyFilter();
-            loadAdSenseOnce();
             rendered = true;
         }
     }
@@ -63,7 +53,9 @@ document.addEventListener('DOMContentLoaded', function() {
         currentCompany = CompanyApp.findCompany ? CompanyApp.findCompany(companies, params) : companies.find(c => (queryCompanyId && String(c.id) === String(queryCompanyId)) || (querySlug && c.slug === querySlug));
 
         if (!currentCompany) {
-            if (!rendered && !instantComp) {
+            if (!rendered && instantComp) {
+                showError('تعذر تحميل القائمة. راجع صفحة الشركة أو أعد المحاولة لاحقًا.');
+            } else if (!rendered) {
                 setNoIndex();
                 CompanyApp.showToast('عذراً، الشركة غير موجودة');
                 setTimeout(() => { window.location.href = './'; }, 1500);
@@ -78,7 +70,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
         updateSEOAndSchema(currentCompany, allCompanyServices);
         applyFilter();
-        loadAdSenseOnce();
     }, msg => {
         if (!rendered) showError(msg);
     }, rendered);
@@ -153,8 +144,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 <div class="col-12" style="grid-column: 1 / -1;">
                     <div class="empty-state">
                         <i class="fa-solid fa-bolt fa-3x"></i>
-                        <h3>لا توجد خدمات مطابقة للبحث</h3>
-                        <p class="text-muted">تأكد من كتابة الكلمة بشكل صحيح أو جرب عبارة أخرى.</p>
+                        <h3>${currentSearch ? 'لا توجد خدمات مطابقة للبحث' : 'لم ترد خدمات لهذه الشركة في الدليل'}</h3>
+                        <p class="text-muted">${currentSearch ? 'جرّب عبارة بحث أخرى.' : 'راجع موقع الشركة لمعرفة خدماتها الحالية.'}</p>
                     </div>
                 </div>
             `;
@@ -262,11 +253,11 @@ document.addEventListener('DOMContentLoaded', function() {
     function updateSEOAndSchema(comp, services) {
         const compName = comp.arName || comp.name || 'الشركة';
         const pageTitle = `أكواد وخدمات ${compName} - أرقام وروابط الخدمات السريعة | كونكت تاق`;
-        const pageDesc = `دليل كافة الأكواد السريعة، أرقام الاستعلام والتفعيل، وروابط الخدمات الإلكترونية لشركة ${compName} في اليمن.`;
+        const pageDesc = `ابحث عن أكواد الاستعلام والتفعيل وروابط خدمات ${compName} في اليمن. تحقق من الخدمة المطلوبة قبل إرسال الكود.`;
         const currentUrl = comp.slug
             ? `https://connecttag.org/tools/telecom/company/services?slug=${encodeURIComponent(comp.slug)}`
             : `https://connecttag.org/tools/telecom/company/services?companyId=${encodeURIComponent(comp.id)}`;
-        const logoUrl = comp.logo || 'https://connecttag.org/assets/img/about/connect-tag-team.webp';
+        const logoUrl = comp.logo || 'https://connecttag.org/assets/img/covers/telecom-services-ussd-cover.webp';
 
         document.title = pageTitle;
         document.getElementById('meta-description')?.setAttribute('content', pageDesc);
@@ -282,6 +273,18 @@ document.addEventListener('DOMContentLoaded', function() {
         document.querySelector('meta[name="twitter:url"]')?.setAttribute('content', currentUrl);
         document.querySelector('meta[name="twitter:image"]')?.setAttribute('content', logoUrl);
 
+        const schemaEl = document.getElementById('schema-services');
+        if (!schemaEl) return;
+        if (!services.length) {
+            schemaEl.textContent = JSON.stringify({
+                '@context': 'https://schema.org',
+                '@type': 'WebPage',
+                name: pageTitle,
+                url: currentUrl,
+                description: pageDesc
+            });
+            return;
+        }
         const schemaData = {
             "@context": "https://schema.org/",
             "@type": "ItemList",
@@ -294,8 +297,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 "description": s.actions && s.actions[0] ? s.actions[0].content : ''
             }))
         };
-        const schemaEl = document.getElementById('schema-services');
-        if (schemaEl) schemaEl.textContent = JSON.stringify(schemaData);
+        schemaEl.textContent = JSON.stringify(schemaData);
     }
 
     function showError(message) {

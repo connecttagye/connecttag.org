@@ -4,7 +4,15 @@
   X-Frame-Options: SAMEORIGIN
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
   Cross-Origin-Opener-Policy: same-origin-allow-popups
-  X-Robots-Tag: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
+  X-Robots-Tag: max-image-preview:large, max-snippet:-1, max-video-preview:-1
+
+/company/support/order
+  X-Robots-Tag: noindex, follow
+  Cache-Control: private, no-store
+  Referrer-Policy: no-referrer
+
+/tools/web/site-checker/*
+  Referrer-Policy: no-referrer
 
 /feed.xml
   Content-Type: application/rss+xml; charset=utf-8

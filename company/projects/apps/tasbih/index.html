@@ -39,7 +39,7 @@
 <link rel="stylesheet" href="https://connecttag.org/assets/css/styles.min.css?v=1.1.60">
 <link rel="stylesheet" href="https://connecttag.org/assets/css/components.min.css?v=1.1.60">
 <link rel="stylesheet" href="https://connecttag.org/assets/css/app-details.css?v=1.1.60">
-<link rel="stylesheet" href="https://connecttag.org/assets/css/fontawesome.min.css?v=1.1.60"><script src="https://connecttag.org/assets/js/components/components-bundle.js?v=1.1.60" defer></script>
+<link rel="stylesheet" href="https://connecttag.org/assets/css/fontawesome.min.css?v=1.1.60"><script src="https://connecttag.org/assets/js/components/components-bundle.js?v=1.1.61" defer></script>
 <script src="https://connecttag.org/assets/js/components/apps-bundle.js?v=1.1.60" defer></script>
 
 <!-- Structured Data (JSON-LD) -->
@@ -118,26 +118,8 @@
 <meta name="theme-color" content="#1b8a5a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-  <!-- Google Consent Mode v2 (Default State before AdSense) -->
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { window.dataLayer.push(arguments); }
-    if (!window.__CT_CONSENT_INITIALIZED__) {
-      window.__CT_CONSENT_INITIALIZED__ = true;
-      var savedChoice = null;
-      try { savedChoice = localStorage.getItem('ct_cookie_accepted'); } catch (e) {}
-      var granted = savedChoice === 'true' ? 'granted' : 'denied';
-      gtag('consent', 'default', {
-        'ad_storage': granted,
-        'ad_user_data': granted,
-        'ad_personalization': granted,
-        'analytics_storage': granted,
-        'wait_for_update': 500
-      });
-    }
-  </script>
-  <!-- Google AdSense -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5795447491202357" crossorigin="anonymous"></script>
+
+
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -185,7 +167,7 @@
 
 <div class="as-page-wrapper">
     <div class="as-container">
-        
+
         <!-- App Store Breadcrumbs -->
         <div class="as-breadcrumb-wrap">
             <site-breadcrumb items='[{"title":"الرئيسية","url":"https://connecttag.org/"},{"title":"الشركة","url":"https://connecttag.org/company/"},{"title":"أعمالنا","url":"https://connecttag.org/company/projects/"},{"title":"التطبيقات","url":"https://connecttag.org/company/projects/apps/"},{"title":"تسبيح","url":"https://connecttag.org/company/projects/apps/tasbih/"}]'></site-breadcrumb>
@@ -318,7 +300,7 @@
             </div>
         </app-specs-table>
 
-        
+
 
         <!-- Download Options Section -->
         <div id="download-options" class="as-section text-center" data-aos="fade-up" style="text-align: center;">

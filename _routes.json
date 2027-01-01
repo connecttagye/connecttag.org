@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "include": [
+    "/privacy/ads-eligibility",
+    "/tools/telecom/modems/details*",
+    "/tools/telecom/company/details*",
+    "/tools/telecom/company/services*",
+    "/tools/telecom/company/packages*",
+    "/tools/web/site-checker/*"
+  ],
+  "exclude": []
+}

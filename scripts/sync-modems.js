@@ -703,11 +703,13 @@ async function main() {
         const remoteImg = item.image && item.image.content ? item.image.content.trim() : '';
         let localPrimaryImg = 'https://connecttag.org/assets/img/covers/modems-catalog-cover.webp';
 
-        // Prefer existing .webp in upload/modems/${canonicalSlug}.webp if already present
-        const existingWebpPath = path.join(IMAGES_DIR, `${canonicalSlug}.webp`);
-        if (!FORCE_IMAGES && fs.existsSync(existingWebpPath) && fs.statSync(existingWebpPath).size > 0) {
+        // Preserve published local images, including devices shipped as PNG rather than WebP.
+        const localFile = ['.webp', '.png', '.jpg', '.jpeg']
+            .map(ext => `${canonicalSlug}${ext}`)
+            .find(name => fs.statSync(path.join(IMAGES_DIR, name), { throwIfNoEntry: false })?.size > 0);
+        if (!FORCE_IMAGES && localFile) {
             cachedCount++;
-            localPrimaryImg = `https://connecttag.org/upload/modems/${canonicalSlug}.webp`;
+            localPrimaryImg = `https://connecttag.org/upload/modems/${localFile}`;
         } else if (remoteImg && remoteImg.startsWith('http')) {
             const parsedUrl = new URL(remoteImg);
             const ext = path.extname(parsedUrl.pathname) || '.webp';
@@ -873,7 +875,7 @@ async function main() {
             .sort((a, b) => (a.orderIndex ?? 99) - (b.orderIndex ?? 99))
             .map(o => ({
                 orgId: String(o.organizationId),
-                role: (o.role || 'الوكيل المعتمد').trim()
+                role: (o.role || '').trim()
             }))
             .filter(p => {
                 if (!p.orgId || seenOrgIds.has(p.orgId)) return false;
@@ -916,7 +918,9 @@ async function main() {
             })
             .filter(l => l.targetId && l.targetId !== String(item.id));
 
-        const brandStr = (item.brand || item.manufacturer || 'عام').trim();
+        const brandStr = String(item.brand || '').trim();
+        const price = Number(item.price?.currentValue);
+        const currency = String(item.price?.currency || '').trim();
         const rawModelOrVersion = (item.modelOrVersion || item.model || '').replace(/M90-RRO/i, 'M90-PRO').trim();
         const rawModel = (item.model || item.modelOrVersion || '').replace(/M90-RRO/i, 'M90-PRO').trim();
         const resolvedModemSettings = extractModemSettings(item);
@@ -938,12 +942,12 @@ async function main() {
             arabicName: (item.arabicName || '').replace(/\s+/g, ' ').trim(),
             englishName: (item.englishName || '').replace(/\s+/g, ' ').trim(),
             brand: brandStr,
-            manufacturer: (item.manufacturer || brandStr).trim(),
+            manufacturer: String(item.manufacturer || '').trim(),
             modelOrVersion: rawModelOrVersion,
             model: rawModel,
             modelYear: item.modelYear || '',
-            category: item.category || 'مودم 4G',
-            subCategory: item.subCategory || 'مودم فورجي',
+            category: item.category || '',
+            subCategory: item.subCategory || '',
             description: item.description || '',
             shortDescription: item.shortDescription || '',
             summary: item.summary || '',
@@ -954,18 +958,18 @@ async function main() {
             ...(infoMessage ? { infoMessage } : {}),
             ...(advantages ? { advantages } : {}),
             availabilityStatus: item.availabilityStatus || '',
-            countryOfOrigin: item.countryOfOrigin || 'الصين',
+            ...(item.countryOfOrigin ? { countryOfOrigin: item.countryOfOrigin } : {}),
             keyWords: item.keyWords || '',
             keyWordsEnglish: item.keyWordsEnglish || '',
             isNew: Boolean(item.isNew),
             tips: itemTips,
             ...(colors.length > 0 ? { colors } : {}),
-            price: {
-                currentValue: Number(item.price?.currentValue || 0),
-                currency: item.price?.currency || 'RYE',
+            // This is a reference guide. A missing price or review is not a free offer or a rating.
+            ...(Number.isFinite(price) && price > 0 && currency ? { price: {
+                currentValue: price,
+                currency,
                 ...(item.price?.note ? { note: item.price.note } : {})
-            },
-            rating: item.rating || { average: 5, count: 1 },
+            } } : {}),
             image: {
                 content: localPrimaryImg,
                 remoteBackup: remoteImg
@@ -1000,6 +1004,8 @@ async function main() {
         fs.writeFileSync(DATA_JS_PATH, jsContent, 'utf8');
     }
     console.log(`[Sync Modems] Wrote ${path.relative(ROOT_DIR, DATA_JS_PATH)} (${(Buffer.byteLength(jsContent, 'utf8') / 1024).toFixed(1)} KB).`);
+    const { writeTelecomCatalog } = await import('./build-seo-telecom.mjs');
+    writeTelecomCatalog();
 }
 
 main().catch((err) => {

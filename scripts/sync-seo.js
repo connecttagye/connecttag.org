@@ -71,6 +71,8 @@ const RSS_LINK_TAG = '<link rel="alternate" type="application/rss+xml" title="م
 
 function ensureHeadSeoTags(filePath, includeRssLink = true) {
     if (!fs.existsSync(filePath)) return;
+    const relative = path.relative(ROOT_DIR, filePath).split(path.sep).join('/');
+    if (/^(?:company\/support\/order|tools\/telecom\/(?:modems\/details|company\/(?:details|services|packages)))\.html$/.test(relative)) return;
     let html = fs.readFileSync(filePath, 'utf8');
     let modified = false;
 
@@ -228,7 +230,7 @@ urlBlocks.forEach(block => {
     const freqMatch = block.match(/<changefreq>([^<]+)<\/changefreq>/);
     const prioMatch = block.match(/<priority>([^<]+)<\/priority>/);
 
-    let lastmod = lastmodMatch ? lastmodMatch[1].trim() : TODAY;
+    let lastmod = lastmodMatch ? lastmodMatch[1].trim() : null;
     const changefreq = freqMatch ? freqMatch[1].trim() : 'monthly';
     const priority = prioMatch ? prioMatch[1].trim() : '0.8';
 
@@ -241,14 +243,7 @@ urlBlocks.forEach(block => {
         imageUrl = art.image;
         imageTitle = art.title;
     } else {
-        if (
-            loc === 'https://connecttag.org/' ||
-            loc === 'https://connecttag.org/blog/' ||
-            loc === 'https://connecttag.org/blog/authors/' ||
-            loc.startsWith('https://connecttag.org/blog/authors/')
-        ) {
-            lastmod = TODAY;
-        }
+        // Preserve the last known content edit. A sync is not an editorial change.
         const localHtml = resolveUrlToLocalHtml(loc);
         if (localHtml && fs.existsSync(localHtml)) {
             const html = fs.readFileSync(localHtml, 'utf8');
@@ -272,8 +267,7 @@ urlBlocks.forEach(block => {
     }
 
     newUrlBlocks.push(`  <url>
-    <loc>${xmlEscape(loc)}</loc>
-    <lastmod>${lastmod}</lastmod>
+    <loc>${xmlEscape(loc)}</loc>${lastmod ? '\n    <lastmod>' + lastmod + '</lastmod>' : ''}
     <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>${imageXml}
   </url>`);
@@ -995,3 +989,6 @@ clusterMap.forEach(([relPath, slugs]) => {
     }
 });
 console.log(`Injected/verified Bidirectional Topic Cluster links across ${clustersInjected} tool, app, and service pages.`);
+
+// Keep the sitemap and optional tags consistent with the production routes.
+require('node:child_process').execFileSync(process.execPath, [path.join(__dirname, 'build-site-seo.mjs')], {stdio: 'inherit'});

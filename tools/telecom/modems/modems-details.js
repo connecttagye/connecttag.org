@@ -1,21 +1,12 @@
 document.addEventListener('DOMContentLoaded', function() {
     function setNoIndex() {
-        if (!document.querySelector('meta[name="robots"]')) {
-            const m = document.createElement('meta');
-            m.name = 'robots';
-            m.content = 'noindex';
-            document.head.appendChild(m);
+        let robots = document.querySelector('meta[name="robots"]');
+        if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
         }
-    }
-
-    function loadAdSenseOnce() {
-        if (!document.querySelector('script[src*="adsbygoogle.js"]')) {
-            const s = document.createElement('script');
-            s.async = true;
-            s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5795447491202357';
-            s.crossOrigin = 'anonymous';
-            document.head.appendChild(s);
-        }
+        robots.content = 'noindex, follow';
     }
 
     function hideLoading() {
@@ -24,7 +15,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     const params = ModemApp.getQueryParams();
-    const slug = params.get('slug');
+    const slug = params.get('slug') || params.get('id');
 
     if (!slug) {
         setNoIndex();
@@ -76,9 +67,8 @@ document.addEventListener('DOMContentLoaded', function() {
         hideLoading();
         if (modem) {
             renderDetails(modem);
-            updateSEOAndMeta(modem, catalog);
+            updateSEOAndMeta(modem);
             renderRelated(catalog, modem);
-            loadAdSenseOnce();
             return true;
         }
         return false;
@@ -189,7 +179,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         document.getElementById('modem-title').textContent = displayName;
-        document.getElementById('modem-brand').textContent = m.brand || 'عام';
+        document.getElementById('modem-brand').textContent = m.brand || '';
 
         // Tags Bar
         const tagsBar = document.getElementById('modem-tags-bar');
@@ -202,17 +192,9 @@ document.addEventListener('DOMContentLoaded', function() {
                     pills.push(`<span class="modem-tag-pill"><span class="modem-tag-dot" style="background:${dotColor};"></span>${esc(t.name)}</span>`);
                 });
             }
-            if (m.price && Number(m.price.currentValue) > 0) {
-                const formattedPrice = Number(m.price.currentValue).toLocaleString('en-US');
-                const currencyLabel = m.price.currency === 'USD' ? '$' : 'ريال يمني';
-                const priceNote = m.price.note ? ` (${esc(m.price.note)})` : '';
-                pills.push(`<span class="modem-tag-pill" style="background:#eff6ff;color:#0052cc;border-color:#bfdbfe;"><i class="fa-solid fa-tag"></i> السعر التقريبي: ${formattedPrice} ${currencyLabel}${priceNote}</span>`);
-            }
-            if (m.availabilityStatus === 'غير متوفر') {
-                pills.push(`<span class="modem-tag-pill" style="background:#fef2f2;color:#b91c1c;border-color:#fecaca;"><i class="fa-solid fa-circle-exclamation"></i> ${esc(m.availabilityStatus)}</span>`);
-            }
-            if (m.rating && Number(m.rating.average) > 0) {
-                pills.push(`<span class="modem-tag-pill" style="background:#fffbeb;color:#b45309;border-color:#fde68a;"><i class="fa-solid fa-star" style="color:#f59e0b;"></i> التقييم: ${Number(m.rating.average)}/5 (${Math.max(1, Number(m.rating.count || 1))} تقييم)</span>`);
+            const referencePrice = ModemApp.formatReferencePrice(m.price);
+            if (referencePrice) {
+                pills.push(`<span class="modem-tag-pill" style="background:#eff6ff;color:#0052cc;border-color:#bfdbfe;"><i class="fa-solid fa-tag"></i> السعر التقريبي: ${esc(referencePrice)}</span>`);
             }
             if (pills.length > 0) {
                 tagsBar.innerHTML = pills.join('');
@@ -231,7 +213,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 .filter(Boolean);
             if (resolvedColors.length > 0) {
                 colorsBox.innerHTML = `
-                    <span class="modem-colors-label"><i class="fa-solid fa-palette" style="color:#0052cc;"></i> الألوان المتوفرة:</span>
+                    <span class="modem-colors-label"><i class="fa-solid fa-palette" style="color:#0052cc;"></i> ألوان الجهاز:</span>
                     ${resolvedColors.map(c => `
                         <span class="modem-color-chip" title="${esc(c.nameEn || c.name)}">
                             <span class="modem-color-swatch" style="background:${esc(c.hex)};"></span>
@@ -473,7 +455,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 providerContainer.innerHTML = resolvedOrgs.map(({ role, org }) => {
                     const logoSrc = org.logo || 'https://connecttag.org/assets/img/about/connect-tag-team.webp';
                     const logoBackup = org.logoBackup || logoSrc;
-                    const rawRole = role || org.categories?.[0] || org.role || 'الوكيل المعتمد';
+                    const rawRole = role || org.categories?.[0] || org.role || 'جهة مرتبطة بالجهاز';
                     const roleBadge = ModemApp.translateRole ? ModemApp.translateRole(rawRole) : rawRole;
                     const verifiedIcon = org.isVerified
                         ? ' <i class="fa-solid fa-circle-check" style="color:#0052cc;font-size:14px;" title="جهة موثقة"></i>'
@@ -593,12 +575,10 @@ document.addEventListener('DOMContentLoaded', function() {
         }));
     }
 
-    function updateSEOAndMeta(m, catalog) {
+    function updateSEOAndMeta(m) {
         const displayName = ModemApp.formatDisplayName(m);
         const pageTitle = `${displayName} - المواصفات وإعدادات الدخول | كونكت تاق`;
-        const cleanDesc = ModemApp.cleanMetaText(
-            m.shortDescription || m.summary || m.description || `المواصفات التقنية وإعدادات الدخول لمودم يمن فورجي ${displayName}`
-        );
+        const cleanDesc = ModemApp.describeModem(m);
         const canonicalUrl = `https://connecttag.org/tools/telecom/modems/details?slug=${encodeURIComponent(m.slug)}`;
         const imgUrl = m.image?.content || 'https://connecttag.org/assets/img/covers/modems-catalog-cover.webp';
 
@@ -616,120 +596,16 @@ document.addEventListener('DOMContentLoaded', function() {
         document.querySelector('meta[name="twitter:url"]')?.setAttribute('content', canonicalUrl);
         document.querySelector('meta[name="twitter:image"]')?.setAttribute('content', imgUrl);
 
-        const imageList = [imgUrl];
-        if (Array.isArray(m.gallery)) {
-            m.gallery.forEach(g => {
-                if (g && g.url && !imageList.includes(g.url)) imageList.push(g.url);
-            });
-        }
-
-        const primaryProvider = Array.isArray(m.providers) && m.providers.length > 0 && ModemApp.getOrganizationById
-            ? ModemApp.getOrganizationById(m.providers[0].orgId)
-            : null;
-
-        const additionalProperty = [
-            {
-                "@type": "PropertyValue",
-                "name": "الفئة",
-                "value": m.category || "مودم 4G"
-            },
-            ...(Array.isArray(m.attributes)
-                ? m.attributes.map(a => ({
-                    "@type": "PropertyValue",
-                    "name": a.name,
-                    "value": a.displayValue || a.value
-                }))
-                : [])
-        ];
-
-        const schemaColor = Array.isArray(m.colors) && m.colors.length > 0
-            ? m.colors.map(c => (typeof c === 'object' ? c.name : String(c))).filter(Boolean).join(' / ')
-            : '';
-
-        const priceCurrency = m.price?.currency === 'USD' ? 'USD' : 'YER';
-
+        // Specs and indicative prices are a reference guide, not an offer to sell.
         const schemaData = {
-            "@context": "https://schema.org/",
-            "@type": "Product",
-            "name": displayName,
-            "image": imageList.length > 1 ? imageList : imgUrl,
-            "description": cleanDesc,
-            "sku": m.slug || String(m.id || ''),
-            "brand": {
-                "@type": "Brand",
-                "name": m.brand || "Yemen 4G"
-            },
-            "manufacturer": {
-                "@type": "Organization",
-                "name": m.manufacturer || m.brand || "Yemen 4G"
-            },
-            "countryOfOrigin": {
-                "@type": "Country",
-                "name": m.countryOfOrigin || "الصين"
-            },
-            "model": m.modelOrVersion || m.model || "",
-            ...(schemaColor ? { "color": schemaColor } : {}),
-            ...(additionalProperty.length > 0 ? { "additionalProperty": additionalProperty } : {}),
-            "offers": {
-                "@type": "Offer",
-                "url": canonicalUrl,
-                "priceCurrency": priceCurrency,
-                "price": String(m.price?.currentValue || 0),
-                "availability": m.availabilityStatus === 'غير متوفر'
-                    ? "https://schema.org/OutOfStock"
-                    : "https://schema.org/InStock",
-                "hasMerchantReturnPolicy": {
-                    "@type": "MerchantReturnPolicy",
-                    "applicableCountry": "YE",
-                    "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-                    "merchantReturnDays": 7,
-                    "returnMethod": "https://schema.org/ReturnInStore",
-                    "returnFees": "https://schema.org/FreeReturn"
-                },
-                "shippingDetails": {
-                    "@type": "OfferShippingDetails",
-                    "shippingRate": {
-                        "@type": "MonetaryAmount",
-                        "value": "0",
-                        "currency": priceCurrency
-                    },
-                    "shippingDestination": {
-                        "@type": "DefinedRegion",
-                        "addressCountry": "YE"
-                    },
-                    "deliveryTime": {
-                        "@type": "ShippingDeliveryTime",
-                        "handlingTime": {
-                            "@type": "QuantitativeValue",
-                            "minValue": 0,
-                            "maxValue": 1,
-                            "unitCode": "DAY"
-                        },
-                        "transitTime": {
-                            "@type": "QuantitativeValue",
-                            "minValue": 1,
-                            "maxValue": 3,
-                            "unitCode": "DAY"
-                        }
-                    }
-                },
-                ...(primaryProvider ? {
-                    "seller": {
-                        "@type": "Organization",
-                        "name": primaryProvider.name,
-                        ...(primaryProvider.website ? { "url": primaryProvider.website } : {})
-                    }
-                } : {})
-            },
-            "aggregateRating": {
-                "@type": "AggregateRating",
-                "ratingValue": String(m.rating?.average || 5),
-                "reviewCount": String(Math.max(1, Number(m.rating?.count || 1))),
-                "bestRating": "5",
-                "worstRating": "1"
-            }
+            '@context': 'https://schema.org',
+            '@type': 'WebPage',
+            url: canonicalUrl,
+            name: pageTitle,
+            description: cleanDesc,
+            image: imgUrl,
+            about: { '@type': 'Thing', name: displayName }
         };
-
         const schemaEl = document.getElementById('schema-product');
         if (schemaEl) schemaEl.textContent = JSON.stringify(schemaData);
     }
