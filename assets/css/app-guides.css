@@ -1,0 +1,65 @@
+.ct-guides {
+    scroll-margin-top: 96px;
+    max-width: 1110px;
+    margin: 26px auto;
+    text-align: start;
+    color: #122849;
+}
+.ct-guides h2#ct-guides-title {
+    font: inherit;
+    font-size: clamp(18px, 2vw, 21px);
+    line-height: 1.55;
+    font-weight: 800;
+    margin: 0 0 12px;
+    padding: 0;
+    color: inherit;
+}
+.ct-guides h2#ct-guides-title::after { display: none; }
+.ct-guide-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border: 1px solid #dce6f1;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 6px 20px rgba(21, 63, 109, .04);
+}
+.ct-guide-links a {
+    --accent: #1956bd;
+    --tint: #eaf2ff;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    padding: clamp(16px, 1.75vw, 22px);
+    border-radius: 16px;
+    color: inherit;
+    text-decoration: none;
+}
+.ct-guide-links a + a {
+    --accent: #007471;
+    --tint: #e1f7f4;
+    border-inline-start: 1px solid #e6edf5;
+}
+.ct-guide-links a:last-child { --accent: #5847ae; --tint: #f0edff; }
+.ct-guide-links a:hover, .ct-guide-links a:focus-visible { background: var(--tint); color: var(--accent); }
+.ct-guide-links a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.ct-guide-links svg {
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    border-radius: 13px;
+    color: var(--accent);
+    background: var(--tint);
+}
+.ct-guide-links a::after { content: "→"; color: var(--accent); font-size: 20px; }
+[dir="rtl"] .ct-guide-links a::after { content: "←"; }
+.ct-guide-links strong, .ct-guide-links small { display: block; line-height: 1.6; }
+.ct-guide-links strong { font-size: 16px; font-weight: 800; }
+.ct-guide-links small { margin-top: 4px; color: #475c76; font-size: 13px; font-weight: 500; }
+@media (max-width: 900px) {
+    .ct-guide-links { grid-template-columns: minmax(0, 1fr); }
+    .ct-guide-links a { padding: 12px 15px; gap: 12px; }
+    .ct-guide-links a + a { border-inline-start: 0; border-top: 1px solid #e6edf5; }
+    .ct-guide-links small { margin-top: 1px; }
+}

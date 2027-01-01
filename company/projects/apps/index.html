@@ -36,11 +36,11 @@
 <link rel="preload" href="https://connecttag.org/assets/css/bootstrap.min.css?v=1.1.60" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://connecttag.org/assets/css/bootstrap.min.css?v=1.1.60"></noscript>
 <link rel="stylesheet" href="https://connecttag.org/assets/css/styles.min.css?v=1.1.60">
-<link rel="stylesheet" href="https://connecttag.org/assets/css/components.min.css?v=1.1.60">
+<link rel="stylesheet" href="https://connecttag.org/assets/css/components.min.css?v=1.1.62">
 <link rel="stylesheet" href="https://connecttag.org/assets/css/fontawesome.min.css?v=1.1.60">
 <link rel="stylesheet" href="https://connecttag.org/assets/css/shared-styles.css?v=1.1.60">
 
-<script src="https://connecttag.org/assets/js/components/components-bundle.js?v=1.1.61" defer></script>
+<script src="https://connecttag.org/assets/js/components/components-bundle.js?v=1.1.62" defer></script>
 
 <!-- Structured Data / JSON-LD -->
 <script type="application/ld+json">
@@ -282,7 +282,7 @@
     border-bottom: 1px solid #f1f5f9;
   }
   .apps-page-title {
-    font-size: 2.6rem;
+    font-size: clamp(26px, 3vw, 36px);
     font-weight: 900;
     color: var(--ct-text-main);
     margin-bottom: 10px;
@@ -305,7 +305,8 @@
     border: 1px solid var(--ct-border);
     padding: 8px 20px;
     border-radius: 50px;
-    font-size: 0.92rem;
+    min-height: 44px;
+    font-size: 14px;
     font-weight: 700;
     font-family: 'Cairo', sans-serif;
     cursor: pointer;
@@ -329,12 +330,13 @@
     box-shadow: 0 4px 14px var(--ct-primary-glow);
   }
   .apps-filter-btn i {
-    font-size: 0.95rem;
+    font-size: 15px;
   }
+  .apps-filter-btn:focus-visible { outline: 3px solid #0052cc; outline-offset: 3px; }
   /* Clean Search Input */
   .apps-search-wrap {
-    max-width: 440px;
-    margin: 30px auto 10px;
+    max-width: 560px;
+    margin: 24px auto 10px;
     position: relative;
   }
   .apps-search-wrap i {
@@ -343,7 +345,7 @@
     top: 50%;
     transform: translateY(-50%);
     color: #94a3b8;
-    font-size: 0.95rem;
+    font-size: 16px;
     pointer-events: none;
   }
   .apps-search-input {
@@ -352,7 +354,7 @@
     border-radius: 50px;
     border: 1px solid var(--ct-border);
     background: #f8fafc;
-    font-size: 0.95rem;
+    font-size: 16px;
     font-family: 'Cairo', sans-serif;
     color: var(--ct-text-main);
     transition: all 0.25s ease;
@@ -377,6 +379,7 @@
     margin-left: -12px;
   }
   .app-col {
+    min-width: 0;
     display: flex;
     flex-direction: column;
     margin-bottom: 24px;
@@ -435,19 +438,24 @@
   }
 
   .app-title-text {
-    font-size: 1.22rem;
+    font-size: 18px;
+    overflow-wrap: anywhere;
+    padding: 0;
     font-weight: 800;
     color: var(--ct-text-main);
     margin: 0 0 6px 0;
     line-height: 1.35;
     transition: color 0.2s ease;
   }
+  #appsGrid .app-title-text::after { display: none; }
+  #appsGrid .app-item-card:focus-visible { outline: 3px solid var(--ct-primary); outline-offset: 2px; }
   .app-item-card:hover .app-title-text {
     color: var(--ct-primary);
   }
 
   .app-sub-text {
-    font-size: 0.86rem;
+    font-size: 14px;
+    overflow-wrap: anywhere;
     color: var(--ct-text-muted);
     margin: 0;
     line-height: 1.5;
@@ -470,7 +478,7 @@
     margin-bottom: 12px;
   }
   .no-results-msg h3 {
-    font-size: 1.2rem;
+    font-size: 18px;
     font-weight: 700;
     color: var(--ct-text-main);
     margin-bottom: 4px;
@@ -484,20 +492,24 @@
     .page-header-unified {
       padding: 100px 0 20px !important;
     }
-    .apps-page-title {
-      font-size: 2.1rem;
-    }
     .app-icon-wrap {
       width: 84px;
       height: 84px;
       border-radius: 18px;
     }
     .app-title-text {
-      font-size: 1.12rem;
+      font-size: 16px;
     }
     .app-item-card {
-      padding: 24px 16px 20px;
+      padding: 20px 10px 16px;
     }
+  }
+  @media (max-width: 570px) {
+    .apps-filter-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .apps-filter-btn { justify-content: center; padding-inline: 6px; gap: 5px; font-size: 13px; }
+    .apps-row { margin-inline: -6px; }
+    #appsGrid .app-col { padding-inline: 6px; margin-bottom: 12px; }
+    .app-sub-text { font-size: 13px; }
   }
 </style>
 
@@ -543,6 +555,7 @@
   ]
 }
   </script>
+<link rel="stylesheet" href="/assets/css/app-guides.css?v=2">
 </head>
 <body data-target="#navbar-main">
 
@@ -557,17 +570,35 @@
 <div class="page-header-unified">
   <div class="container text-center">
     <h1 class="apps-page-title" data-aos="fade-down">التطبيقات والبرمجيات</h1>
-    <p class="text-muted" style="font-size: 1.05rem; max-width: 640px; margin: 0 auto 15px;" data-aos="fade-up" data-aos-delay="40">منظومة متكاملة من التطبيقات والحلول البرمجية للهواتف الذكية وحواسيب سطح المكتب، تركز على الخصوصية والأداء العالي.</p>
+    <p class="text-muted" style="font-size: 1.05rem; max-width: 640px; margin: 0 auto 15px;" data-aos="fade-up" data-aos-delay="40">تصفّح تطبيقات كونكت تاق للهاتف والحاسوب أو ابحث في أدلة التطبيقات والشبكات.</p>
     <site-breadcrumb items='[{"title":"الرئيسية","url":"https://connecttag.org/"},{"title":"الشركة","url":"https://connecttag.org/company/"},{"title":"أعمالنا","url":"https://connecttag.org/company/projects/"},{"title":"التطبيقات والبرمجيات","url":"https://connecttag.org/company/projects/apps/"}]'></site-breadcrumb>
 
-        <!-- Search Input -->
+    <nav class="ct-guides" id="guides" aria-labelledby="ct-guides-title">
+        <h2 id="ct-guides-title">أدلة التطبيقات والشبكات</h2>
+        <div class="ct-guide-links">
+            <a href="https://appguidesys.connecttag.org/">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M17.5 14v7M14 17.5h7"/></svg>
+                <span><strong>دليل التطبيقات</strong><small>ابحث عن حزمة أندرويد وصلاحياتها</small></span>
+            </a>
+            <a href="https://netguide.connecttag.org/">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M12 8v4M5 15v-3h14v3"/></svg>
+                <span><strong>دليل الشبكات</strong><small>تعرّف على المنافذ والبروتوكولات</small></span>
+            </a>
+            <a href="https://soorlookup.connecttag.org/">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6M10 7v6"/></svg>
+                <span><strong>سور للاستعلام الشبكي</strong><small>راجع هوية نطاق أو عنوان IP وسمعته</small></span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Search Input -->
     <div class="apps-search-wrap" data-aos="fade-up" data-aos-delay="50">
       <i class="fas fa-search"></i>
-      <input type="text" id="appSearchInput" class="apps-search-input" placeholder="ابحث عن تطبيق أو برنامج (مثلاً: ذَود، ADB، شبكات...)" aria-label="البحث عن تطبيق أو برنامج">
+      <input type="search" dir="auto" id="appSearchInput" aria-controls="appsGrid" class="apps-search-input" placeholder="ابحث في تطبيقات كونكت تاق" aria-label="البحث عن تطبيق أو برنامج">
     </div>
 
     <!-- Platform Filter Bar -->
-    <div class="apps-filter-bar" data-aos="fade-up" data-aos-delay="60">
+    <div class="apps-filter-bar" role="group" aria-label="تصفية التطبيقات حسب المنصة" data-aos="fade-up" data-aos-delay="60">
       <button type="button" class="apps-filter-btn active" data-filter="all">
         <i class="fas fa-layer-group"></i> الكل
       </button>
@@ -587,6 +618,7 @@
 <!-- Apps List Section (Direct Icon + Name Focus) -->
 <section id="apps-section">
   <div class="container">
+    <p id="apps-count" class="text-muted" role="status"></p>
     <div class="apps-row" id="appsGrid">
 
       <!-- App 1: Yemen View -->
@@ -986,19 +1018,7 @@
 </section>
 
 
-    <section class="container ct-seo-guide-enrichment" style="margin-top: 40px; margin-bottom: 40px;">
-        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); text-align: right; line-height: 1.8;">
-            <h2 style="font-size: 20px; font-weight: 800; color: #0f172a; margin-top: 0; margin-bottom: 12px;">حول التطبيقات والبرمجيات — كونكت تاق ومعايير الخصوصية والأداء</h2>
-            <p style="color: #475569; font-size: 15px; margin-bottom: 14px;">استكشف باقة تطبيقات وبرمجيات كونكت تاق الذكية للهواتف الذكية وسطح المكتب: ذَود (ADB Manager)، يمن فيو، سطور، خبير، سور نت، والمزيد. تم تطوير هذه الخدمة ضمن منظومة أدوات <strong>كونكت تاق (Connect Tag)</strong> الهندسية لتزويد المطورين، المختصين، والمستخدمين في اليمن والعالم العربي بحلول رقمية موثوقة وعالية الدقة تعمل مباشرة عبر المتصفح دون الحاجة لتثبيت برمجيات خارجية.</p>
-            <h3 style="font-size: 17px; font-weight: 700; color: #1e293b; margin-top: 18px; margin-bottom: 10px;">مميزات المعالجة المحلية وحماية البيانات</h3>
-            <ul style="color: #475569; font-size: 14px; padding-right: 20px; margin-bottom: 14px;">
-                <li><strong>معالجة فورية وآمنة (Client-Side Processing):</strong> تتم جميع العمليات الحسابية والتحليلات البرمجية محلياً داخل بيئة متصفحك المعزولة لضمان أقصى درجات السرية وعدم مشاركة مدخلاتك مع أي أطراف خارجية.</li>
-                <li><strong>توافق قياسي وتحديث مستمر:</strong> نلتزم بتحديث قواعد البيانات والخوارزميات البرمجية وفق أحدث المعايير التقنية العالمية لضمان دقة المخرجات وتوافقها مع مختلف الأجهزة وأنظمة التشغيل.</li>
-                <li><strong>سهولة التصدير والنسخ:</strong> توفر الواجهة التفاعلية إمكانية نسخ النتائج أو تصديرها فوراً بصيغ قياسية جاهزة للاستخدام في مشاريعك البرمجية أو أعمالك اليومية.</li>
-            </ul>
-            <p style="color: #475569; font-size: 14px; margin-bottom: 0;">إذا كانت لديك أي استفسارات تقنية أو مقترحات لتطوير ميزات إضافية في <strong>التطبيقات والبرمجيات — كونكت تاق</strong>، يمكنك دائماً التواصل مع فريق الدعم الفني في شركة كونكت تاق للخدمات والمستلزمات التقنية أو تصفح الأدلة والمقالات المتنوعة في مدونة كونكت تاق.</p>
-        </div>
-    </section>
+    <p class="container text-center">تحتاج مساعدة في اختيار تطبيق أو استخدامه؟ <a href="/contact">تواصل مع فريق كونكت تاق</a>.</p>
 </main>
 
 <!-- Modular Web Component: Footer -->
@@ -1017,13 +1037,17 @@ document.addEventListener('DOMContentLoaded', function() {
 
   let currentPlatform = 'all';
 
+  const count = document.getElementById('apps-count');
+  const normalize = text => text.normalize('NFKC').trim().toLowerCase()
+    .replace(/[َ-ْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/\s+/g, ' ');
+
   function filterApps() {
-    const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+    const query = searchInput ? normalize(searchInput.value) : '';
     let visibleCount = 0;
 
     appCards.forEach(col => {
       const card = col.querySelector('.app-item-card');
-      const searchData = (card ? card.getAttribute('data-name') : '').toLowerCase();
+      const searchData = card ? normalize((card.dataset.name || '') + ' ' + card.textContent) : '';
       const platformAttr = (col.getAttribute('data-platform') || '').toLowerCase();
       const platforms = platformAttr.split(' ');
 
@@ -1038,6 +1062,7 @@ document.addEventListener('DOMContentLoaded', function() {
       }
     });
 
+    count.textContent = 'التطبيقات المعروضة ' + visibleCount + ' من ' + appCards.length;
     if (noResultsMsg) {
       noResultsMsg.style.display = visibleCount === 0 ? 'block' : 'none';
     }
@@ -1048,15 +1073,20 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   filterBtns.forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.classList.contains('active')));
     btn.addEventListener('click', function() {
-      filterBtns.forEach(b => b.classList.remove('active'));
-      this.classList.add('active');
+      filterBtns.forEach(b => {
+        b.classList.toggle('active', b === this);
+        b.setAttribute('aria-pressed', String(b === this));
+      });
       currentPlatform = this.getAttribute('data-filter');
       filterApps();
     });
   });
+  filterApps();
 });
 </script>
 
+</div>
 </body>
 </html>

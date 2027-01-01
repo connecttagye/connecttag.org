@@ -12,9 +12,9 @@ function update(file, fn) {
 }
 const components='assets/js/components/';
 const privacy=read(components+'cookie-consent.js').trimEnd();
-const privacyButton='<li><button type="button" data-ct-privacy style="font:inherit;color:inherit;text-decoration:underline;background:none;border:0;cursor:pointer;padding:0">إعدادات الخصوصية</button></li>';
+const privacyButton='<li><button type="button" data-ct-privacy>إعدادات الخصوصية</button></li>';
 function footer(s) {
-  if (s.includes('data-ct-privacy style')) return s;
+  if (s.includes('<button type="button" data-ct-privacy')) return s;
   return s.replace(/<li><a href="[^"]+\/privacy-policy">سياسة الخصوصية<\/a><\/li>/,'$&'+privacyButton);
 }
 update(components+'site-footer.js',footer);

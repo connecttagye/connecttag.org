@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>فحص سرعة الإنترنت | قياس سرعة التحميل والرفع - كونكت تاق</title>
-    <meta name="description" content="أداة سريعة ودقيقة لفحص سرعة الإنترنت الخاصة بك. قس سرعة التحميل الفعلية، الرفع التقديري، والـ Ping لمعرفة جودة اتصالك بالإنترنت وتوافقها مع باقات يمن فورجي والـ ADSL.">
+    <meta name="description" content="قس سرعة التنزيل والرفع وزمن استجابة اتصالك بخادم اختبار Cloudflare مباشرة من المتصفح.">
     <link rel="canonical" href="https://connecttag.org/tools/telecom/speed-test/" />
   <link rel="alternate" type="application/rss+xml" title="مدونة كونكت تاق التقنية (RSS)" href="https://connecttag.org/feed.xml">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -14,7 +14,7 @@
     <meta name="twitter:site" content="@connecttagye">
     <meta name="twitter:url" content="https://connecttag.org/tools/telecom/speed-test/">
     <meta name="twitter:title" content="فحص سرعة الإنترنت | قياس سرعة التحميل والرفع - كونكت تاق">
-    <meta name="twitter:description" content="أداة سريعة ودقيقة لفحص سرعة الإنترنت الخاصة بك. قس سرعة التحميل الفعلية، الرفع التقديري، والـ Ping لمعرفة جودة اتصالك بالإنترنت وتوافقها مع باقات يمن فورجي والـ ADSL.">
+    <meta name="twitter:description" content="قس سرعة التنزيل والرفع وزمن استجابة اتصالك بخادم اختبار Cloudflare مباشرة من المتصفح.">
     <meta name="twitter:image" content="https://connecttag.org/assets/img/covers/speed-test-cover.webp">
     <meta name="twitter:image:alt" content="فحص سرعة الإنترنت - كونكت تاق">
 
@@ -35,7 +35,7 @@
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "فاحص سرعة الإنترنت",
-    "description": "أداة متصفحية لقياس سرعة التحميل الفعلية ومعدل الرفع التقديري وزمن الاستجابة Ping.",
+    "description": "أداة لقياس سرعة التنزيل والرفع وزمن استجابة HTTP من متصفحك.",
     "applicationCategory": "TechnicalTool",
     "operatingSystem": "All",
     "url": "https://connecttag.org/tools/telecom/speed-test/",
@@ -51,31 +51,31 @@
   <link rel="preload" as="font" type="font/woff2" href="https://connecttag.org/assets/fonts/cairo-latin.woff2?v=1.1.60" crossorigin>
     <link rel="stylesheet" href="https://connecttag.org/assets/css/bootstrap.min.css?v=1.1.60">
     <link rel="stylesheet" href="https://connecttag.org/assets/css/styles.min.css?v=1.1.60">
-    <link rel="stylesheet" href="https://connecttag.org/assets/css/components.min.css?v=1.1.60">
+    <link rel="stylesheet" href="https://connecttag.org/assets/css/components.min.css?v=1.1.62">
     <link rel="stylesheet" href="https://connecttag.org/assets/css/fontawesome.min.css?v=1.1.60">
 
     <style>
         body { font-family: 'Cairo', sans-serif; background-color: #f8fafc; color: #1e293b; }
         .page-header-unified {
-            background: #ffffff; padding: 100px 0 60px; text-align: center; border-bottom: 1px solid #edf2f7;
+            background: #ffffff; padding: 112px 0 26px; text-align: center; border-bottom: 1px solid #edf2f7;
         }
         .page-header-unified h1 { font-weight: 900; font-size: 34px; color: #0052cc !important; margin-bottom: 15px; }
 
         .speed-test-card {
-            background: #fff; border-radius: 30px; padding: 50px 40px; border: 1px solid #e2e8f0;
+            background: #fff; border-radius: 30px; padding: clamp(18px, 4vw, 36px); border: 1px solid #e2e8f0;
             box-shadow: 0 20px 50px rgba(0,0,0,0.05); position: relative; z-index: 10;
             text-align: center; width: 100%; max-width: 850px; margin: 0 auto;
         }
 
         .speed-test-main-wrapper {
-            padding: 60px 0 100px;
+            padding: 36px 0 12px;
             display: flex;
             justify-content: center;
             align-items: center;
         }
 
         .gauge-container {
-            position: relative; width: 280px; height: 280px; margin: 0 auto 30px;
+            position: relative; width: min(100%, 280px); aspect-ratio: 1; margin: 0 auto;
             transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
         .gauge-svg { width: 100%; height: 100%; transform: rotate(-90deg); filter: drop-shadow(0 0 10px rgba(0,107,152,0.1)); }
@@ -101,7 +101,7 @@
             position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
             text-align: center; width: 100%;
         }
-        .speed-number { font-size: 64px; font-weight: 900; color: #1e293b; display: block; line-height: 1; transition: all 0.5s ease; }
+        .speed-number { font-size: clamp(32px, 4vw, 44px); font-variant-numeric: tabular-nums; font-weight: 900; color: #1e293b; display: block; line-height: 1; transition: all 0.5s ease; }
 
         .testing .gauge-container { transform: scale(1.05); }
 
@@ -111,9 +111,8 @@
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
         }
         .stat-item.active {
-            background: #fff; border-color: #0052cc;
-            box-shadow: 0 20px 25px -5px rgba(0, 107, 152, 0.1), 0 10px 10px -5px rgba(0, 107, 152, 0.04);
-            transform: translateY(-8px);
+            background: #edf8fe; border-color: #0052cc;
+            box-shadow: 0 2px 10px rgba(0, 107, 152, 0.08);
         }
         .stat-item.active .stat-label { color: #0052cc; font-weight: 800; }
 
@@ -122,7 +121,6 @@
         .speed-high { stroke: #10b981 !important; color: #10b981 !important; }
         .speed-unit { font-size: 16px; color: #64748b; font-weight: 700; margin-top: 5px; }
 
-        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 30px; }
         .stat-label { font-size: 13px; color: #64748b; font-weight: 700; display: block; margin-bottom: 5px; }
         .stat-value { font-size: 20px; font-weight: 800; color: #0052cc; }
 
@@ -136,7 +134,7 @@
         .btn-start:disabled { background: #cbd5e1; cursor: not-allowed; box-shadow: none; }
 
         .info-section {
-            margin: 60px auto 0; background: #fff; border-radius: 30px; padding: 40px;
+            margin: 24px auto 0; background: #fff; border-radius: 22px; padding: clamp(18px, 4vw, 32px);
             border: 1px solid #edf2f7; max-width: 850px; box-shadow: 0 10px 30px rgba(0,0,0,0.02);
         }
         .info-section h2 { font-weight: 800; color: #0052cc; margin-bottom: 20px; font-size: 24px; position: relative; display: inline-block; padding-bottom: 10px; }
@@ -146,15 +144,39 @@
         }
         .info-section p { line-height: 1.8; color: #64748b; margin-bottom: 20px; }
 
-        @media (max-width: 768px) {
-            .page-header-unified { padding: 80px 0 40px; }
-            .speed-test-card { padding: 25px; margin-top: -20px; }
-            .speed-number { font-size: 42px; }
-            .gauge-container { width: 220px; height: 220px; }
-            .stats-grid { grid-template-columns: 1fr; }
+        .test-panel { display: grid; grid-template-columns: 2fr 3fr; gap: 24px; align-items: center; }
+        .stats-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 0; }
+        .stat-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+        .stat-label { margin: 0; color: #415470; font-size: 15px; }
+        .stat-label i { margin-inline-end: 6px; color: #006b98; }
+        .stat-value { font-size: clamp(15px, 2vw, 19px); font-variant-numeric: tabular-nums; }
+        .stat-value[data-error] { color: #9e450a; font-size: 14px; }
+        .speed-number.speed-mid { color: #955512 !important; }
+        .speed-number.speed-high { color: #047857 !important; }
+        .speed-number.speed-low { color: #bd3838 !important; }
+        #gauge-label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+        .test-controls { border-top: 1px solid #e2e8f0; padding-top: 18px; margin-top: 20px; }
+        .test-controls p { color: #465971; font-size: 14px; margin: 8px auto 0; line-height: 1.8; }
+        .test-controls .btn-start { margin-top: 8px; }
+        .btn-start:disabled { background: #506779; }
+        .btn-start:focus-visible { outline: 3px solid #0052cc; outline-offset: 4px; }
+        @media (max-width: 700px) {
+            .page-header-unified { padding: 98px 0 20px; }
+            .page-header-unified h1 { font-size: 27px; }
+            .speed-test-main-wrapper { padding: 20px 0 0; }
+            .test-panel { grid-template-columns: minmax(0, 1fr); gap: 0; }
+            .gauge-container { max-width: 208px; }
+            .stat-item { padding: 10px 12px; }
+            .stat-label { font-size: 14px; }
+            .btn-start { width: 100%; padding: 13px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .gauge-ray { display: none; }
+            .speed-test-card * { transition: none !important; transform-origin: center; }
+            .testing .gauge-container { transform: none; }
         }
     </style>
-    <script src="https://connecttag.org/assets/js/components/components-bundle.js?v=1.1.61" defer></script>
+    <script src="https://connecttag.org/assets/js/components/components-bundle.js?v=1.1.62" defer></script>
     <link rel="icon" href="https://connecttag.org/favicon.webp" type="image/webp">
 
 
@@ -198,59 +220,63 @@
     <div class="page-header-unified">
         <div class="container">
             <h1 data-aos="fade-down">فحص سرعة الإنترنت</h1>
-            <p data-aos="fade-up" data-aos-delay="100">قس سرعة التحميل الفعلية وزمن الاستجابة ومعدل الرفع التقديري لاتصالك في ثوانٍ معدودة</p>
+            <p data-aos="fade-up" data-aos-delay="100">قس سرعة التنزيل والرفع وزمن الاستجابة بين متصفّحك وخادم Cloudflare.</p>
             <site-breadcrumb items='[{"title":"الرئيسية","url":"https://connecttag.org/"},{"title":"الأدوات","url":"https://connecttag.org/tools/"},{"title":"الاتصالات والإنترنت","url":"https://connecttag.org/tools/telecom/"},{"title":"قياس سرعة الإنترنت","url":"https://connecttag.org/tools/telecom/speed-test/"}]'></site-breadcrumb>
         </div>
     </div>
 
     <div class="speed-test-main-wrapper">
         <div class="container text-center">
-            <div class="speed-test-card" data-aos="zoom-in" style="display: inline-block; text-align: right;">
-                <div class="gauge-container" style="margin-left: auto; margin-right: auto;">
-                    <div class="gauge-ray"></div>
-                    <svg class="gauge-svg" width="280" height="280" viewBox="0 0 280 280">
-                        <circle class="gauge-bg" cx="140" cy="140" r="100"></circle>
-                        <circle id="gauge-fill" class="gauge-fill" cx="140" cy="140" r="100"></circle>
-                    </svg>
-                    <div class="speed-value-container">
-                        <span class="speed-number" id="speed-display">0.0</span>
-                        <span class="speed-unit" id="unit-display">Mbps</span>
+            <div class="speed-test-card">
+                <div class="test-panel">
+                    <div class="gauge-container" aria-hidden="true">
+                        <div class="gauge-ray"></div>
+                        <svg class="gauge-svg" width="280" height="280" viewBox="0 0 280 280">
+                            <circle class="gauge-bg" cx="140" cy="140" r="100"></circle>
+                            <circle id="gauge-fill" class="gauge-fill" cx="140" cy="140" r="100"></circle>
+                        </svg>
+                        <div class="speed-value-container">
+                            <span id="gauge-label">جاهز للقياس</span>
+                            <span class="speed-number" id="speed-display" dir="ltr">—</span>
+                            <span class="speed-unit" id="unit-display">Mbps</span>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-label"><i class="fa-solid fa-download"></i> التنزيل</span>
+                            <span class="stat-value" dir="auto" id="download-val">-</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label"><i class="fa-solid fa-upload"></i> الرفع</span>
+                            <span class="stat-value" dir="auto" id="upload-val">-</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label"><i class="fa-solid fa-clock"></i> الاستجابة</span>
+                            <span class="stat-value" dir="auto" id="ping-val">-</span>
+                        </div>
                     </div>
                 </div>
-
-                <div class="stats-grid">
-                    <div class="stat-item">
-                        <span class="stat-label"><i class="fa-solid fa-download"></i> التحميل</span>
-                        <span class="stat-value" id="download-val">-</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-label"><i class="fa-solid fa-upload"></i> الرفع</span>
-                        <span class="stat-value" id="upload-val">-</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-label"><i class="fa-solid fa-clock"></i> الـ Ping</span>
-                        <span class="stat-value" id="ping-val">-</span>
-                    </div>
-                </div>
-
-                <div class="mt-5 text-center">
-                    <button class="btn-start" id="start-btn" onclick="startTest()">ابدأ الفحص الآن</button>
-                    <p class="text-muted mt-3" style="font-size: 13px;" id="status-text">اضغط على الزر لبدء القياس...</p>
+                <div class="test-controls">
+                    <button class="btn-start" id="start-btn" type="button" aria-describedby="data-note">ابدأ القياس</button>
+                    <p id="status-text" role="status" aria-live="polite"></p>
+                    <p id="data-note">ينقل الاختبار حتى 11.75 ميغابايت من بيانات التجربة، إضافةً إلى بيانات الاتصال.</p>
+                    <noscript>فعّل JavaScript لبدء القياس.</noscript>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="container pb-5" style="margin-bottom: 80px;">
+    <div class="container pb-5">
         <div class="info-section text-center" data-aos="fade-up">
             <h2>كيف يتم قياس سرعة الإنترنت؟</h2>
-            <p class="mx-auto" style="max-width: 700px;">تقوم هذه الأداة المتصفحية بقياس زمن الاستجابة (Ping) وحساب سرعة التنزيل الفعلية عبر تحميل حزم بيانات ثابتة من خادم النطاق المباشر، بينما يُحتسب مؤشر سرعة الرفع بشكل تقديري بناءً على نسبة التدفق القياسية للاتصال.</p>
+            <p class="mx-auto" style="max-width: 700px;">نحسب سرعة التنزيل والرفع كلًّا على حدة من حجم البيانات المنقولة ومدة الطلبات. يشمل الوقت انتظار ردّ الخادم. يعرض زمن الاستجابة وسيط عيّنات HTTP الناجحة بعد طلب تمهيدي، ويتطلب عيّنتين على الأقل.</p>
 
             <div class="row mt-5">
                 <div class="col-md-6 mb-4">
                     <div class="p-3">
                         <h3 style="font-size:18px; font-weight:800; color:#333; margin-bottom:15px;"><i class="fa-solid fa-bolt text-primary"></i> ما هي السرعة الجيدة؟</h3>
-                        <p style="font-size:14px; color:#666;">لمشاهدة فيديو بدقة 4K تحتاج لـ 25 Mbps على الأقل. أما لتصفح مواقع التواصل واليوتيوب العادي، فسرعة 5 Mbps تعتبر كافية.</p>
+                        <p style="font-size:14px; color:#666;">قارن النتيجة بمتطلبات الخدمة التي تستخدمها. يفيد التنزيل عند المشاهدة، والرفع عند إرسال الملفات، وزمن الاستجابة المنخفض أثناء المكالمات.</p>
                     </div>
                 </div>
                 <div class="col-md-6 mb-4">
@@ -263,18 +289,11 @@
         </div>
     </div>
 
-    <section class="container ct-seo-guide-enrichment" style="margin-top: 40px; margin-bottom: 40px;">
-        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); text-align: right; line-height: 1.8;">
-            <h2 style="font-size: 20px; font-weight: 800; color: #0f172a; margin-top: 0; margin-bottom: 12px;">حول فحص سرعة الإنترنت ومعايير الخصوصية والأداء</h2>
-            <p style="color: #475569; font-size: 15px; margin-bottom: 14px;">أداة سريعة ودقيقة لفحص سرعة الإنترنت الخاصة بك. قس سرعة التحميل الفعلية، الرفع التقديري، والـ Ping لمعرفة جودة اتصالك بالإنترنت وتوافقها مع باقات يمن فورجي والـ ADSL. تم تطوير هذه الخدمة ضمن منظومة أدوات <strong>كونكت تاق (Connect Tag)</strong> الهندسية لتزويد المطورين، المختصين، والمستخدمين في اليمن والعالم العربي بحلول رقمية موثوقة وعالية الدقة تعمل مباشرة عبر المتصفح دون الحاجة لتثبيت برمجيات خارجية.</p>
-            <h3 style="font-size: 17px; font-weight: 700; color: #1e293b; margin-top: 18px; margin-bottom: 10px;">مميزات المعالجة المحلية وحماية البيانات</h3>
-            <ul style="color: #475569; font-size: 14px; padding-right: 20px; margin-bottom: 14px;">
-                <li><strong>معالجة فورية وآمنة (Client-Side Processing):</strong> تتم جميع العمليات الحسابية والتحليلات البرمجية محلياً داخل بيئة متصفحك المعزولة لضمان أقصى درجات السرية وعدم مشاركة مدخلاتك مع أي أطراف خارجية.</li>
-                <li><strong>توافق قياسي وتحديث مستمر:</strong> نلتزم بتحديث قواعد البيانات والخوارزميات البرمجية وفق أحدث المعايير التقنية العالمية لضمان دقة المخرجات وتوافقها مع مختلف الأجهزة وأنظمة التشغيل.</li>
-                <li><strong>سهولة التصدير والنسخ:</strong> توفر الواجهة التفاعلية إمكانية نسخ النتائج أو تصديرها فوراً بصيغ قياسية جاهزة للاستخدام في مشاريعك البرمجية أو أعمالك اليومية.</li>
-            </ul>
-            <p style="color: #475569; font-size: 14px; margin-bottom: 0;">إذا كانت لديك أي استفسارات تقنية أو مقترحات لتطوير ميزات إضافية في <strong>فحص سرعة الإنترنت</strong>، يمكنك دائماً التواصل مع فريق الدعم الفني في شركة كونكت تاق للخدمات والمستلزمات التقنية أو تصفح الأدلة والمقالات المتنوعة في مدونة كونكت تاق.</p>
-        </div>
+    <section class="container text-center">
+        <h2 class="h4">كيف أقرأ النتيجة؟</h2>
+        <p>تعبّر القراءة عن الاتصال بخادم القياس وقت التجربة. قد تختلف مع ازدحام الشبكة ومكان الخادم.</p>
+        <p>يستخدم الرفع بيانات اختبار يولّدها المتصفّح. إذا تعذّر القياس، تظهر القراءات المكتملة ويمكنك إعادة المحاولة.</p>
+        <a href="../network-lookup/">البحث عن مشغّل شبكة</a> · <a href="https://netguide.connecttag.org/">دليل الشبكات والإنترنت</a>
     </section>
 <!-- CT-RELATED-GUIDES-START -->
 <section class="ct-related-guides" aria-label="أدلة وشروحات هندسية ذات صلة" style="padding: 45px 0 35px; background: #f8fafc; border-top: 1px solid #e2e8f0; margin-top: 40px;">
@@ -321,10 +340,9 @@
 <site-footer></site-footer>
 <cookie-consent></cookie-consent>
 
-<script>
+<script type="module">
+    import { measureLatency, measureTransfer } from "../measurements.mjs";
     const GAUGE_TOTAL = 628; // Circumference for r=100
-    const CF_DOWN_URL = 'https://speed.cloudflare.com/__down';
-    const CF_UP_URL = 'https://speed.cloudflare.com/__up';
 
     const fill = document.getElementById('gauge-fill');
     const speedDisplay = document.getElementById('speed-display');
@@ -368,192 +386,55 @@
         });
     }
 
-    async function measurePing() {
-        const samples = [];
-        // Warm-up request to establish TCP/TLS connection (excluded from latency average)
-        await fetch(`${CF_DOWN_URL}?bytes=0&t=${Date.now()}_warmup`, { cache: 'no-store', mode: 'cors' });
-
-        for (let i = 0; i < 4; i++) {
-            const t0 = performance.now();
-            await fetch(`${CF_DOWN_URL}?bytes=0&t=${Date.now()}_${i}`, { cache: 'no-store', mode: 'cors' });
-            const rtt = performance.now() - t0;
-            samples.push(rtt);
-        }
-        samples.sort((a, b) => a - b);
-        return Math.max(1, Math.round(samples[0]));
-    }
-
-    async function measureDownload(onProgress, pingMs = 50) {
-        // Adaptive chunk sizes: scales automatically to connection speed
-        const baseChunks = [150000, 500000, 1500000, 3000000, 6000000];
-        let totalBytes = 0;
-        let totalSeconds = 0;
-        const phaseStart = performance.now();
-        const maxDurationMs = 3800;
-
-        for (let i = 0; i < baseChunks.length; i++) {
-            let bytesToRequest = baseChunks[i];
-            if (i > 0 && totalSeconds > 0) {
-                const currentBps = totalBytes / totalSeconds;
-                // Cap next chunk so it takes at most ~1.4s on the user's actual speed
-                bytesToRequest = Math.min(bytesToRequest, Math.max(100000, Math.round(currentBps * 1.4)));
-            }
-
-            const url = `${CF_DOWN_URL}?bytes=${bytesToRequest}&t=${Date.now()}_${i}`;
-            const reqStart = performance.now();
-            const response = await fetch(url, { cache: 'no-store', mode: 'cors' });
-            if (!response.ok) throw new Error('Download HTTP error');
-
-            const chunkStart = performance.now();
-            let chunkBytes = 0;
-
-            if (response.body && response.body.getReader) {
-                const reader = response.body.getReader();
-                while (true) {
-                    const { done, value } = await reader.read();
-                    if (done) break;
-                    chunkBytes += value.byteLength;
-                    const rawElapsedMs = Math.max(performance.now() - chunkStart, (performance.now() - reqStart) - pingMs);
-                    const elapsedChunkSec = Math.max(0.02, rawElapsedMs / 1000);
-                    const cumulativeSec = totalSeconds + elapsedChunkSec;
-                    const cumulativeBytes = totalBytes + chunkBytes;
-                    if (cumulativeSec > 0.05) {
-                        const liveMbps = (cumulativeBytes * 8) / cumulativeSec / 1e6;
-                        onProgress(liveMbps);
-                    }
-                }
-            } else {
-                const buf = await response.arrayBuffer();
-                chunkBytes = buf.byteLength;
-            }
-
-            const finalChunkMs = Math.max(performance.now() - chunkStart, (performance.now() - reqStart) - pingMs);
-            const chunkElapsedSec = Math.max(0.02, finalChunkMs / 1000);
-            totalBytes += chunkBytes;
-            totalSeconds += chunkElapsedSec;
-
-            const currentMbps = (totalBytes * 8) / totalSeconds / 1e6;
-            onProgress(currentMbps);
-
-            if ((performance.now() - phaseStart) >= maxDurationMs && i >= 1) {
-                break;
-            }
-        }
-
-        if (totalBytes === 0 || totalSeconds <= 0) throw new Error('No bytes downloaded');
-        return (totalBytes * 8) / totalSeconds / 1e6;
-    }
-
-    async function measureUpload(onProgress, fallbackDownloadMbps, pingMs = 50) {
-        try {
-            const baseSizes = [50000, 150000, 400000];
-            let totalBytes = 0;
-            let totalSeconds = 0;
-            const phaseStart = performance.now();
-
-            for (let i = 0; i < baseSizes.length; i++) {
-                let size = baseSizes[i];
-                if (i > 0 && totalSeconds > 0) {
-                    const currentBps = totalBytes / totalSeconds;
-                    // Scale upload chunk so it takes at most ~1.2s on slow links
-                    size = Math.min(size, Math.max(30000, Math.round(currentBps * 1.2)));
-                }
-                const payload = new Uint8Array(size);
-                const t0 = performance.now();
-                const res = await fetch(`${CF_UP_URL}?t=${Date.now()}_${i}`, {
-                    method: 'POST',
-                    mode: 'cors',
-                    cache: 'no-store',
-                    headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-                    body: payload
-                });
-                if (!res.ok) throw new Error('Upload HTTP error');
-                const netUploadMs = Math.max(20, (performance.now() - t0) - pingMs);
-                const elapsedSec = netUploadMs / 1000;
-                totalBytes += size;
-                totalSeconds += elapsedSec;
-
-                const currentMbps = (totalBytes * 8) / totalSeconds / 1e6;
-                onProgress(currentMbps);
-
-                if ((performance.now() - phaseStart) >= 2800 && i >= 1) break;
-            }
-
-            return {
-                mbps: (totalBytes * 8) / totalSeconds / 1e6,
-                estimated: false
-            };
-        } catch (err) {
-            const est = Math.max(0.1, fallbackDownloadMbps * 0.35);
-            onProgress(est);
-            return { mbps: est, estimated: true };
-        }
-    }
+    const gaugeLabel = document.getElementById('gauge-label');
+    const phases = [
+        { field: pingVal, label: 'زمن الاستجابة', index: 2, run: measureLatency },
+        { field: downloadVal, label: 'التنزيل', index: 0, run: () => measureTransfer('download', updateGauge) },
+        { field: uploadVal, label: 'الرفع', index: 1, run: () => measureTransfer('upload', updateGauge) },
+    ];
 
     async function startTest() {
+        if (btn.disabled) return;
         btn.disabled = true;
         card.classList.add('testing');
-        statusText.innerText = "جاري تهيئة الاتصال بخادم القياس...";
-
-        // Reset UI
-        downloadVal.innerText = "-";
-        uploadVal.innerText = "-";
-        pingVal.innerText = "-";
-        unitDisplay.innerText = "Mbps";
-        updateGauge(0);
-
-        // 1. Phase: Ping
-        setActiveStat(2);
-        statusText.innerText = "جاري قياس زمن الاستجابة الفعلي (Ping)...";
-        let pingMs = 50;
-        try {
-            pingMs = await measurePing();
-            pingVal.innerText = pingMs + " ms";
-        } catch (e) {
-            pingVal.innerText = "تعذر القياس";
+        for (const { field } of phases) {
+            field.textContent = '—';
+            field.removeAttribute('data-error');
         }
-
-        // 2. Phase: Download
-        setActiveStat(0);
-        statusText.innerText = "جاري اختبار سرعة التحميل الفعلية (Download)...";
-        let finalDownloadMbps = 0;
+        const readings = new Map();
         try {
-            finalDownloadMbps = await measureDownload((liveMbps) => {
-                updateGauge(liveMbps);
-            }, pingMs);
-            downloadVal.innerText = finalDownloadMbps.toFixed(2) + " Mbps";
-            updateGauge(finalDownloadMbps);
-        } catch (e) {
-            downloadVal.innerText = "فشل";
-            statusText.innerText = "تعذر إكمال فحص سرعة التحميل. يرجى التحقق من اتصالك بالإنترنت والمحاولة مجدداً.";
+            for (const { field, label, index, run } of phases) {
+                setActiveStat(index);
+                statusText.textContent = 'جارٍ قياس ' + label + '…';
+                gaugeLabel.textContent = label;
+                unitDisplay.textContent = field === pingVal ? 'ms' : 'Mbps';
+                updateGauge(0);
+                speedDisplay.textContent = '—';
+                try {
+                    const value = await run();
+                    field.textContent = field === pingVal ? value + ' ms' : value.toFixed(2) + ' Mbps';
+                    readings.set(field, value);
+                } catch {
+                    field.textContent = 'تعذّر القياس';
+                    field.setAttribute('data-error', '');
+                }
+            }
+            const preferred = readings.has(downloadVal) ? downloadVal : readings.has(uploadVal) ? uploadVal : null;
+            gaugeLabel.textContent = preferred ? (preferred === downloadVal ? 'التنزيل' : 'الرفع') : 'السرعة';
+            updateGauge(preferred ? readings.get(preferred) : 0);
+            if (!preferred) speedDisplay.textContent = '—';
+            statusText.textContent = readings.size === phases.length
+                ? 'اكتملت القياسات الثلاثة.'
+                : readings.size ? 'تظهر القياسات المتاحة فقط. أعد الاختبار للمحاولة مجددًا.'
+                    : 'تعذّر القياس. تحقّق من اتصالك ثم أعد المحاولة.';
+        } finally {
             setActiveStat(-1);
             card.classList.remove('testing');
             btn.disabled = false;
-            btn.innerText = "إعادة الفحص";
-            return;
+            btn.textContent = 'إعادة القياس';
         }
-
-        await new Promise(r => setTimeout(r, 400));
-
-        // 3. Phase: Upload
-        setActiveStat(1);
-        statusText.innerText = "جاري اختبار سرعة الرفع الفعلية (Upload)...";
-        const uploadResult = await measureUpload((liveUpMbps) => {
-            updateGauge(liveUpMbps);
-        }, finalDownloadMbps, pingMs);
-
-        uploadVal.innerText = (uploadResult.estimated ? "~" : "") + uploadResult.mbps.toFixed(2) + " Mbps";
-        updateGauge(finalDownloadMbps);
-        statusText.innerText = uploadResult.estimated
-            ? "اكتمل الفحص بنجاح (سرعة الرفع تقديرية)!"
-            : "اكتمل فحص سرعة التحميل والرفع والـ Ping بنجاح!";
-
-        // Final State
-        setActiveStat(-1);
-        card.classList.remove('testing');
-        btn.disabled = false;
-        btn.innerText = "إعادة الفحص";
     }
+    btn.addEventListener('click', startTest);
     window.startSpeedTest = startTest;
 </script>
 </body>

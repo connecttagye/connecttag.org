@@ -98,8 +98,8 @@ function getAppsData() {
     return Promise.resolve(window.__CT_APPS_DATA__);
   }
   if (!appsDataPromise) {
-    const primaryUrl = '/assets/data/apps.json';
-    const fallbackUrl = 'https://connecttag.org/assets/data/apps.json';
+    const primaryUrl = '/assets/data/apps.json?v=2';
+    const fallbackUrl = 'https://connecttag.org/assets/data/apps.json?v=2';
     appsDataPromise = fetch(primaryUrl)
       .then(res => {
         if (!res.ok) throw new Error('Primary URL failed');

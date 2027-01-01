@@ -1,5 +1,5 @@
 const ENABLE_CACHE = true;
-const CACHE_NAME = 'connecttag-cache-v115';
+const CACHE_NAME = 'connecttag-cache-v116';
 const OFFLINE_URL = 'https://connecttag.org/offline';
 const MAX_CACHE_ENTRIES = 120;
 
@@ -25,10 +25,10 @@ const ASSETS_TO_CACHE = [
   'https://connecttag.org/icon-512.webp',
   'https://connecttag.org/assets/css/bootstrap.min.css?v=1.1.60',
   'https://connecttag.org/assets/css/styles.min.css?v=1.1.60',
-  'https://connecttag.org/assets/css/components.min.css?v=1.1.60',
+  'https://connecttag.org/assets/css/components.min.css?v=1.1.62',
   'https://connecttag.org/assets/css/shared-styles.css?v=1.1.60',
   'https://connecttag.org/assets/css/fontawesome.min.css?v=1.1.60',
-  'https://connecttag.org/assets/js/components/components-bundle.js?v=1.1.61',
+  'https://connecttag.org/assets/js/components/components-bundle.js?v=1.1.62',
   'https://connecttag.org/assets/fonts/cairo-arabic.woff2?v=1.1.60',
   'https://connecttag.org/assets/fonts/cairo-latin.woff2?v=1.1.60',
   'https://connecttag.org/assets/fonts/fa-solid-900.woff2?v=1.1.60',

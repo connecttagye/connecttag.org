@@ -1,6 +1,6 @@
 {
-  "version": "1.1.61",
-  "sw_cache": "v115",
+  "version": "1.1.62",
+  "sw_cache": "v116",
   "last_updated": "2027-01-01",
   "description": "Configuration for ConnectTag automated cache busting, SEO synchronization, and performance/AdSense hardening."
 }

@@ -37,10 +37,10 @@
 <link rel="stylesheet" href="https://connecttag.org/assets/css/shared-styles.css?v=1.1.60">
 <link rel="stylesheet" href="https://connecttag.org/assets/css/bootstrap.min.css?v=1.1.60">
 <link rel="stylesheet" href="https://connecttag.org/assets/css/styles.min.css?v=1.1.60">
-<link rel="stylesheet" href="https://connecttag.org/assets/css/components.min.css?v=1.1.60">
+<link rel="stylesheet" href="https://connecttag.org/assets/css/components.min.css?v=1.1.62">
 <link rel="stylesheet" href="https://connecttag.org/assets/css/app-details.css?v=1.1.60">
-<link rel="stylesheet" href="https://connecttag.org/assets/css/fontawesome.min.css?v=1.1.60"><script src="https://connecttag.org/assets/js/components/components-bundle.js?v=1.1.61" defer></script>
-<script src="https://connecttag.org/assets/js/components/apps-bundle.js?v=1.1.60" defer></script>
+<link rel="stylesheet" href="https://connecttag.org/assets/css/fontawesome.min.css?v=1.1.60"><script src="https://connecttag.org/assets/js/components/components-bundle.js?v=1.1.62" defer></script>
+<script src="https://connecttag.org/assets/js/components/apps-bundle.js?v=1.1.60-compat" defer></script>
 
 <!-- Structured Data (JSON-LD) -->
 <script type="application/ld+json">
@@ -50,7 +50,7 @@
     {
       "@type": "SoftwareApplication",
       "name": "تطبيق سور نت (Soor Net)",
-      "operatingSystem": "Android 7.0+",
+      "operatingSystem": "Android",
       "applicationCategory": "SecurityApplication",
       "audience": {
         "@type": "Audience",
@@ -158,6 +158,7 @@
   ]
 }
   </script>
+<link rel="stylesheet" href="/assets/css/app-guides.css?v=2">
 </head>
 <body class="as-store-page">
 
@@ -217,7 +218,7 @@
                     <div class="as-metric-item as-lazy-card">
                         <span class="as-metric-label">التوافق</span>
                         <span class="as-metric-value"><i class="fa-brands fa-android" style="color: #0071e3; font-size: 18px;"></i> Android</span>
-                        <span class="as-metric-sub">7.0+</span>
+                        <span class="as-metric-sub">تحقّق عبر Google Play</span>
                     </div>
                     <div class="as-metric-divider as-lazy-divider"></div>
                     <div class="as-metric-item as-lazy-card">
@@ -278,7 +279,7 @@
                 <li><strong>قواعد مستقلة للوايفاي وبيانات الهاتف:</strong> إمكانية السماح للتطبيق بالعمل عبر الواي فاي فقط وحظره عبر بيانات الشريحة (Mobile Data) لترشيد الرصيد.</li>
                 <li><strong>سجل مراقبة فوري لحركة الاتصال:</strong> عرض مباشر لكافة المحاولات والاتصالات الصادرة والواردة مع توضيح أسماء النطاقات (Domains) المستهدفة.</li>
                 <li><strong>تقييد الاتصالات غير الضرورية في الخلفية:</strong> إيقاف الاتصالات المستمرة التي تجريها التطبيقات غير النشطة في الخلفية لتوفير الطاقة وترشيد استهلاك البيانات.</li>
-                <li><strong>معالجة محلية في الوضع الافتراضي:</strong> تُطبّق قواعد الاتصال داخل الجهاز. راجع إعداداتك إذا فعّلت خادمًا وسيطًا اختياريًا.</li>
+                <li><strong>الخدمات الاختيارية</strong> يمر الاتصال عبر الوكيل عند تفعيله. يُرسل استعلام النطاق أو العنوان إلى المزوّد عند استخدام أداة تشخيص خارجية.</li>
                 <li><strong>استثناءات وقوائم مخصصة:</strong> إمكانية استثناء التطبيقات الهامة مثل واتساب أو خدمات النظام لضمان استمرار وصول الإشعارات الأساسية بسلاسة.</li>
             </ul>
         </div>
@@ -318,9 +319,28 @@
 
 
 
+        <nav class="ct-guides" id="guides" aria-labelledby="ct-guides-title">
+            <h2 id="ct-guides-title">أدلة التطبيقات والشبكات</h2>
+            <div class="ct-guide-links">
+                <a href="https://appguidesys.connecttag.org/">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M17.5 14v7M14 17.5h7"/></svg>
+                    <span><strong>دليل التطبيقات</strong><small>ابحث عن حزمة أندرويد وصلاحياتها</small></span>
+                </a>
+                <a href="https://netguide.connecttag.org/">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M12 8v4M5 15v-3h14v3"/></svg>
+                    <span><strong>دليل الشبكات</strong><small>تعرّف على المنافذ والبروتوكولات</small></span>
+                </a>
+                <a href="https://soorlookup.connecttag.org/">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6M10 7v6"/></svg>
+                    <span><strong>سور للاستعلام الشبكي</strong><small>راجع هوية نطاق أو عنوان IP وسمعته</small></span>
+                </a>
+            </div>
+        </nav>
+
         <!-- Download Options Section -->
         <div id="download-options" class="as-section text-center" data-aos="fade-up" style="text-align: center;">
             <h2 class="as-section-title" style="margin-bottom: 24px;">خيارات التحميل والتثبيت</h2>
+            <p>تحقّق من توافق الإصدار الحالي مع جهازك في صفحة التطبيق على Google Play.</p>
             <div class="as-actions-row" style="justify-content: center;">
                 <a href="https://play.google.com/store/apps/details?id=org.connecttag.soornet" target="_blank" rel="noopener" class="as-btn-get" style="padding: 12px 36px; font-size: 16px;">
                     <i class="fa-brands fa-google-play"></i> التحميل عبر متجر Google Play

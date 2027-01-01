@@ -158,7 +158,7 @@ height="100"
 style="border: 5px solid #fff; border-radius: 8px; width: 100px; height: 100px; background: #fff;"
 loading="lazy"></div></div></div><div class="ct-footer-bottom"><div class="ct-footer-bottom-container"><p style="margin: 0; font-size: 13px; color: #94a3b8;">
 جميع الحقوق محفوظة &copy; ${currentYear} | تم التطوير بواسطة
-<a href="${baseUrl}/" class="ct-footer-credit-link">Connect Tag</a></p><ul class="ct-footer-legal-links"><li><a href="${baseUrl}/privacy-policy">سياسة الخصوصية</a></li><li><button type="button" data-ct-privacy style="font:inherit;color:inherit;text-decoration:underline;background:none;border:0;cursor:pointer;padding:0">إعدادات الخصوصية</button></li><li><a href="${baseUrl}/terms-of-use">اتفاقية الاستخدام</a></li><li><a href="${baseUrl}/company/support/order">طلب خدمة</a></li><li><a href="${baseUrl}/contact">الدعم الفني</a></li></ul></div></div></footer><button type="button" id="back-to-top" title="العودة للأعلى" aria-label="العودة للأعلى"><i class="fa-solid fa-chevron-up" aria-hidden="true"></i></button>
+<a href="${baseUrl}/" class="ct-footer-credit-link">Connect Tag</a></p><ul class="ct-footer-legal-links"><li><a href="${baseUrl}/privacy-policy">سياسة الخصوصية</a></li><li><button type="button" data-ct-privacy>إعدادات الخصوصية</button></li><li><a href="${baseUrl}/terms-of-use">اتفاقية الاستخدام</a></li><li><a href="${baseUrl}/company/support/order">طلب خدمة</a></li><li><a href="${baseUrl}/contact">الدعم الفني</a></li></ul></div></div></footer><button type="button" id="back-to-top" title="العودة للأعلى" aria-label="العودة للأعلى"><i class="fa-solid fa-chevron-up" aria-hidden="true"></i></button>
 `;
 }
 }

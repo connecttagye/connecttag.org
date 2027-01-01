@@ -70,5 +70,8 @@ test('Optional services stay off in CMP regions and when the country is unknown'
     assert.equal(await response.text(),'');
   }
   assert.equal((await request('/privacy/ads-eligibility',{country:'YE'})).status,204);
-  assert.match(load('assets/js/components/components-bundle.js'),/data-ct-privacy style/);
+  for (const file of ['site-footer.js', 'components-bundle.js']) {
+    const footer = load('assets/js/components/' + file);
+    assert.equal(footer.match(/<button type="button" data-ct-privacy>/g)?.length, 1);
+  }
 });

@@ -88,12 +88,12 @@
   <link rel="preload" as="font" type="font/woff2" href="https://connecttag.org/assets/fonts/cairo-latin.woff2?v=1.1.60" crossorigin>
     <link rel="stylesheet" href="https://connecttag.org/assets/css/bootstrap.min.css?v=1.1.60">
     <link rel="stylesheet" href="https://connecttag.org/assets/css/styles.min.css?v=1.1.60">
-    <link rel="stylesheet" href="https://connecttag.org/assets/css/components.min.css?v=1.1.60">
+    <link rel="stylesheet" href="https://connecttag.org/assets/css/components.min.css?v=1.1.62">
     <link rel="stylesheet" href="https://connecttag.org/assets/css/fontawesome.min.css?v=1.1.60">
     <link rel="preload" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css"></noscript>
 
-    <script src="https://connecttag.org/assets/js/components/components-bundle.js?v=1.1.61" defer></script>
+    <script src="https://connecttag.org/assets/js/components/components-bundle.js?v=1.1.62" defer></script>
     <script src="https://connecttag.org/assets/js/components/site-toast.js?v=1.1.60" defer></script>
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
     <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js" defer></script>
@@ -112,19 +112,6 @@
             position: absolute;
             clip: rect(0, 0, 0, 0);
             pointer-events: none;
-        }
-        @keyframes spinner-border {
-            to { transform: rotate(360deg); }
-        }
-        .spinner-border {
-            display: inline-block;
-            width: 3rem;
-            height: 3rem;
-            vertical-align: -0.125em;
-            border: 0.3em solid #006b98;
-            border-right-color: transparent;
-            border-radius: 50%;
-            animation: 0.75s linear infinite spinner-border;
         }
         .justify-content-center {
             display: flex;
@@ -158,7 +145,7 @@
 
         .tool-header {
             background: linear-gradient(135deg, #fff 0%, #f0f9ff 100%);
-            padding: 80px 0 60px;
+            padding: 110px 0 82px;
             text-align: center;
             border-bottom: 1px solid #e2e8f0;
             position: relative;
@@ -170,7 +157,7 @@
             top: 0; left: 0; right: 0; bottom: 0;
             background: url('data:image/svg+xml,<svg width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><g fill="%23006b98" fill-opacity="0.03" fill-rule="evenodd"><circle cx="3" cy="3" r="3"/><circle cx="13" cy="13" r="3"/></g></svg>');
         }
-        .tool-header h1 { font-weight: 900; color: #0052cc; font-size: 36px; margin-bottom: 15px; }
+        .tool-header h1 { font-weight: 900; color: #0052cc; font-size: clamp(25px, 4vw, 36px); margin-bottom: 15px; }
         .tool-header p { font-size: 18px; max-width: 700px; margin: 0 auto; line-height: 1.6; }
 
         .search-card {
@@ -344,7 +331,7 @@
             padding: 15px 20px;
             border: 1px dashed #cbd5e1;
         }
-        .prefixes-title { font-size: 12px; font-weight: 900; color: #94a3b8; text-transform: uppercase; margin-bottom: 10px; display: block; }
+        .prefixes-title { font-size: 13px; font-weight: 800; color: #475569; text-transform: uppercase; margin-bottom: 10px; display: block; }
         .prefixes-list { display: flex; gap: 8px; flex-wrap: wrap; }
         .prefix-pill {
             background: #fff;
@@ -382,12 +369,12 @@
 
         .empty-state {
             text-align: center;
-            padding: 100px 40px;
+            padding: 30px 18px;
             background: #fff;
             border-radius: 30px;
             border: 2px dashed #e2e8f0;
         }
-        .empty-state i { font-size: 80px; color: #cbd5e1; margin-bottom: 25px; }
+        .empty-state i { font-size: 28px; color: #006b98; margin-bottom: 12px; }
         .empty-state h4, .empty-state h3 { font-weight: 800; color: #475569; }
 
         @media (max-width: 991px) {
@@ -413,7 +400,28 @@
         .choices__item--selectable { font-weight: 700 !important; font-size: 16px !important; }
         .choices__list--dropdown { border-radius: 16px !important; border: 1px solid #e2e8f0 !important; box-shadow: 0 10px 25px rgba(0,0,0,0.05) !important; }
         .choices__item--choice { display: flex; align-items: center; gap: 10px; }
-        .choice-flag { width: 20px; border-radius: 2px; }
+        .tool-header::before { pointer-events: none; }
+        .search-card { padding: clamp(16px, 3vw, 36px); }
+        .search-mode-pill { max-width: 100%; }
+        .search-mode-pill .btn-check:focus-visible + .btn, .btn-lookup:focus-visible,
+        .btn-action-round:focus-visible { outline: 3px solid #0052cc; outline-offset: 3px; }
+        .btn-lookup:disabled { opacity: .7; cursor: wait; }
+        .lookup-hint, #lookup-feedback { font-size: 14px; line-height: 1.75; text-align: center; margin: 20px auto 0; color: #475569; }
+        #lookup-feedback { color: #973912; font-weight: 700; }
+        #lookup-feedback:empty { display: none; }
+        #retryCountries { border: 0; background: none; color: #0052cc; text-decoration: underline; padding: 12px; }
+        .op-info, .op-header, .op-name, .stat-tag { min-width: 0; overflow-wrap: anywhere; }
+        .stat-tag b, .prefix-pill { direction: ltr; unicode-bidi: isolate; }
+        #turnstile-container .cf-turnstile { width: min(100%, 300px); }
+        @media (max-width: 540px) {
+            .search-mode-pill { width: 100%; border-radius: 16px; padding: 5px; margin-bottom: 22px; }
+            .search-mode-pill .btn { flex: 1; font-size: 14px; padding: 10px 4px; }
+            .search-mode-pill .btn i { display: none; }
+            .tool-header p { font-size: 15px; }
+            .tool-header { padding: 98px 0 70px; }
+            .btn-lookup { margin-top: 0; }
+            .empty-state h3 { font-size: 18px; }
+        }
     </style>
     <link rel="icon" href="https://connecttag.org/favicon.webp" type="image/webp">
 </head>
@@ -425,8 +433,8 @@
     <div class="tool-header">
         <div class="container">
             <h1 data-aos="fade-down">مستكشف مشغلي الشبكات العالمي</h1>
-            <p class="text-muted" data-aos="fade-up" data-aos-delay="100">تحقق من بيانات مشغلي الاتصالات حول العالم، اكتشف أكواد MCC/MNC، وقم بتحليل البادئات الهاتفية بدقة متناهية.</p>
-            <site-breadcrumb items='[{"title":"الرئيسية","url":"https://connecttag.org/"},{"title":"الأدوات","url":"https://connecttag.org/tools/"},{"title":"الاتصالات والإنترنت","url":"https://connecttag.org/tools/telecom/"},{"title":"كاشف شبكة الأرقام","url":"https://connecttag.org/tools/telecom/network-lookup/"}]'></site-breadcrumb>
+            <p class="text-muted" data-aos="fade-up" data-aos-delay="100">ابحث برمزَي الدولة والشبكة أو اختر دولة للاطّلاع على المشغّلين والبادئات المتاحة.</p>
+            <site-breadcrumb items='[{"title":"الرئيسية","url":"https://connecttag.org/"},{"title":"الأدوات","url":"https://connecttag.org/tools/"},{"title":"الاتصالات والإنترنت","url":"https://connecttag.org/tools/telecom/"},{"title":"مستكشف المشغّلين","url":"https://connecttag.org/tools/telecom/network-lookup/"}]'></site-breadcrumb>
         </div>
     </div>
 
@@ -436,12 +444,12 @@
 
                 <div class="search-card" data-aos="zoom-in" data-aos-delay="200">
                     <div class="text-center">
-                        <div class="search-mode-pill" role="group">
+                        <div class="search-mode-pill" role="group" aria-label="طريقة البحث">
                             <input type="radio" class="btn-check" name="searchMode" id="modeMcc" value="mcc" checked>
-                            <label class="btn" for="modeMcc"><i class="fa-solid fa-microchip me-2"></i> البحث بالأكواد التقنية</label>
+                            <label class="btn" for="modeMcc"><i class="fa-solid fa-microchip me-2"></i> برمز الشبكة</label>
 
                             <input type="radio" class="btn-check" name="searchMode" id="modeCountry" value="country">
-                            <label class="btn" for="modeCountry"><i class="fa-solid fa-earth-africa me-2"></i> دليل مشغلي الدول</label>
+                            <label class="btn" for="modeCountry"><i class="fa-solid fa-earth-africa me-2"></i> حسب الدولة</label>
                         </div>
                     </div>
 
@@ -451,19 +459,19 @@
                                 <label class="input-label" for="mccInput">رمز الدولة (MCC)</label>
                                 <div class="input-group-modern">
                                     <i class="fa-solid fa-hashtag"></i>
-                                    <input type="number" id="mccInput" class="form-control form-control-modern" placeholder="مثلاً: 421">
+                                    <input type="text" inputmode="numeric" dir="ltr" maxlength="3" id="mccInput" class="form-control form-control-modern" placeholder="421">
                                 </div>
                             </div>
                             <div class="col-md-4">
-                                <label class="input-label" for="mncInput">رمز الشبكة (MNC)</label>
+                                <label class="input-label" for="mncInput">رمز الشبكة (MNC) · اختياري</label>
                                 <div class="input-group-modern">
                                     <i class="fa-solid fa-network-wired"></i>
-                                    <input type="number" id="mncInput" class="form-control form-control-modern" placeholder="مثلاً: 01">
+                                    <input type="text" inputmode="numeric" dir="ltr" maxlength="3" id="mncInput" class="form-control form-control-modern" placeholder="01">
                                 </div>
                             </div>
                             <div class="col-md-4 d-flex align-items-end">
                                 <button class="btn btn-lookup w-100" id="btnMccSearch">
-                                    <span>فحص بيانات الشبكة</span>
+                                    <span>بحث عن مشغّل</span>
                                     <i class="fa-solid fa-bolt-lightning"></i>
                                 </button>
                             </div>
@@ -477,8 +485,9 @@
                                 <div class="input-group-modern">
                                     <i class="fa-solid fa-flag"></i>
                                     <select id="countrySelect" class="form-select form-control-modern">
-                                        <option value="">جاري تحميل الدول...</option>
+                                        <option value="">جارٍ تحميل الدول…</option>
                                     </select>
+                                    <button type="button" id="retryCountries" hidden>إعادة تحميل الدول</button>
                                 </div>
                             </div>
                             <div class="col-md-4 d-flex align-items-end">
@@ -490,17 +499,19 @@
                         </div>
                     </div>
 
+                    <p id="lookup-feedback" role="status"></p>
+                    <p class="lookup-hint">يُرسل البحث رمزَي الشبكة أو معرّف الدولة إلى خدمة كونكت تاق. لا تحتاج إلى إدخال رقم هاتف.</p>
                     <div id="turnstile-container" style="margin-top: 30px; display: flex; justify-content: center;">
-                        <div class="cf-turnstile" data-sitekey="0x4AAAAAAESEvCF8w4t-bM2u" data-callback="onTurnstileSuccess"></div>
+                        <div class="cf-turnstile" data-size="flexible" data-sitekey="0x4AAAAAAESEvCF8w4t-bM2u" data-callback="onTurnstileSuccess"></div>
                     </div>
                 </div>
 
                 <!-- Results Area -->
-                <div id="resultsWrapper" class="mt-5">
+                <div id="resultsWrapper" class="mt-4">
                     <h2 class="sr-only">نتائج البحث عن مشغلي الشبكات</h2>
-                    <div id="resultsContent">
+                    <div id="resultsContent" aria-live="polite" aria-atomic="false">
                         <div class="empty-state">
-                            <i class="fa-solid fa-tower-broadcast animate__animated animate__pulse animate__infinite"></i>
+                            <i class="fa-solid fa-tower-broadcast" aria-hidden="true"></i>
                             <h3>جاهز للاستكشاف</h3>
                             <p>أدخل بيانات MCC/MNC أو اختر دولة من القائمة لعرض تفاصيل المشغلين والبادئات المخصصة.</p>
                         </div>
@@ -519,38 +530,30 @@
                 <div class="p-4 bg-white rounded-4 border">
                     <i class="fa-solid fa-circle-info text-primary mb-3 fs-2"></i>
                     <h3 class="fw-bold" style="font-size:14px;">ما هو الـ MCC؟</h3>
-                    <p class="small text-muted">رمز مكون من 3 أرقام يحدد الدولة عالمياً (مثلاً: 421 لليمن، 420 للسعودية).</p>
+                    <p class="small text-muted">رمز من ثلاثة أرقام يحدّد الدولة أو النطاق الجغرافي للشبكة، مثل <bdi>421</bdi> لليمن.</p>
                 </div>
             </div>
             <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
                 <div class="p-4 bg-white rounded-4 border">
                     <i class="fa-solid fa-network-wired text-success mb-3 fs-2"></i>
                     <h3 class="fw-bold" style="font-size:14px;">ما هو الـ MNC؟</h3>
-                    <p class="small text-muted">رمز يحدد شركة الاتصالات داخل الدولة (مثلاً: 01 ليمن موبايل).</p>
+                    <p class="small text-muted">رمز من رقمين أو ثلاثة يحدّد الشبكة داخل الدولة. احتفظ بالصفر في بداية الرمز، مثل <bdi>01</bdi>.</p>
                 </div>
             </div>
             <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
                 <div class="p-4 bg-white rounded-4 border">
                     <i class="fa-solid fa-shield-halved text-info mb-3 fs-2"></i>
                     <h3 class="fw-bold" style="font-size:14px;">دقة البيانات</h3>
-                    <p class="small text-muted">يتم تحديث قاعدة البيانات دورياً لضمان شمولية المشغلين والبادئات الهاتفية.</p>
+                    <p class="small text-muted">تعكس النتائج ما هو مسجّل في دليل المشغّلين. البادئة وحدها لا تؤكّد المشغّل الحالي لرقم معيّن.</p>
                 </div>
             </div>
         </div>
     </div>
 
-    <section class="container ct-seo-guide-enrichment" style="margin-top: 40px; margin-bottom: 40px;">
-        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); text-align: right; line-height: 1.8;">
-            <h2 style="font-size: 20px; font-weight: 800; color: #0f172a; margin-top: 0; margin-bottom: 12px;">حول مستكشف مشغلي الشبكات العالمي (MCC/MNC) ومعايير الخصوصية والأداء</h2>
-            <p style="color: #475569; font-size: 15px; margin-bottom: 14px;">أداة احترافية للبحث عن بيانات مشغلي شبكات الهاتف المحمول حول العالم باستخدام أكواد MCC و MNC. اكتشف تفاصيل الشبكات، الدول، والبادئات. تم تطوير هذه الخدمة ضمن منظومة أدوات <strong>كونكت تاق (Connect Tag)</strong> الهندسية لتزويد المطورين، المختصين، والمستخدمين في اليمن والعالم العربي بحلول رقمية موثوقة وعالية الدقة تعمل مباشرة عبر المتصفح دون الحاجة لتثبيت برمجيات خارجية.</p>
-            <h3 style="font-size: 17px; font-weight: 700; color: #1e293b; margin-top: 18px; margin-bottom: 10px;">مميزات المعالجة المحلية وحماية البيانات</h3>
-            <ul style="color: #475569; font-size: 14px; padding-right: 20px; margin-bottom: 14px;">
-                <li><strong>معالجة فورية وآمنة (Client-Side Processing):</strong> تتم جميع العمليات الحسابية والتحليلات البرمجية محلياً داخل بيئة متصفحك المعزولة لضمان أقصى درجات السرية وعدم مشاركة مدخلاتك مع أي أطراف خارجية.</li>
-                <li><strong>توافق قياسي وتحديث مستمر:</strong> نلتزم بتحديث قواعد البيانات والخوارزميات البرمجية وفق أحدث المعايير التقنية العالمية لضمان دقة المخرجات وتوافقها مع مختلف الأجهزة وأنظمة التشغيل.</li>
-                <li><strong>سهولة التصدير والنسخ:</strong> توفر الواجهة التفاعلية إمكانية نسخ النتائج أو تصديرها فوراً بصيغ قياسية جاهزة للاستخدام في مشاريعك البرمجية أو أعمالك اليومية.</li>
-            </ul>
-            <p style="color: #475569; font-size: 14px; margin-bottom: 0;">إذا كانت لديك أي استفسارات تقنية أو مقترحات لتطوير ميزات إضافية في <strong>مستكشف مشغلي الشبكات العالمي (MCC/MNC)</strong>، يمكنك دائماً التواصل مع فريق الدعم الفني في شركة كونكت تاق للخدمات والمستلزمات التقنية أو تصفح الأدلة والمقالات المتنوعة في مدونة كونكت تاق.</p>
-        </div>
+    <section class="container text-center">
+        <h2 class="h4">هل تريد فهم اتصال الإنترنت؟</h2>
+        <p>تعرّف على وظيفة المنفذ والبروتوكول، أو اختبر أداء الاتصال من متصفّحك.</p>
+        <a href="https://netguide.connecttag.org/">دليل الشبكات والإنترنت</a> · <a href="../speed-test/">قياس سرعة الإنترنت</a>
     </section>
 <!-- CT-RELATED-GUIDES-START -->
 <section class="ct-related-guides" aria-label="أدلة وشروحات هندسية ذات صلة" style="padding: 45px 0 35px; background: #f8fafc; border-top: 1px solid #e2e8f0; margin-top: 40px;">
@@ -597,8 +600,9 @@
 <site-footer></site-footer>
 <cookie-consent></cookie-consent>
 
-<script>
-    document.addEventListener('DOMContentLoaded', async function() {
+<script type="module">
+    import { operatorCodes, readList } from "../operators.mjs";
+    document.addEventListener('DOMContentLoaded', function() {
         const mccSearchBox = document.getElementById('mccSearchBox');
         const countrySearchBox = document.getElementById('countrySearchBox');
         const countrySelect = document.getElementById('countrySelect');
@@ -606,186 +610,217 @@
         const btnMccSearch = document.getElementById('btnMccSearch');
         const btnCountrySearch = document.getElementById('btnCountrySearch');
 
-        let choicesInstance = null;
+        const feedback = document.getElementById('lookup-feedback');
+        const mccField = document.getElementById('mccInput');
+        const mncField = document.getElementById('mncInput');
+        const retryCountries = document.getElementById('retryCountries');
+        const modes = document.querySelectorAll('input[name="searchMode"]');
+        let busy = false;
+        let countriesReady = false;
+        let loadingCountries = false;
+        let choicesInstance;
         let cfToken = '';
         window.onTurnstileSuccess = function(token) { cfToken = token; };
 
-        // 1. Switch Search Modes
-        document.querySelectorAll('input[name="searchMode"]').forEach(radio => {
-            radio.onchange = (e) => {
-                if (e.target.value === 'mcc') {
-                    mccSearchBox.style.display = 'block';
-                    countrySearchBox.style.display = 'none';
-                } else {
-                    mccSearchBox.style.display = 'none';
-                    countrySearchBox.style.display = 'block';
-                }
-            };
-        });
+        function clearResults() {
+            feedback.textContent = '';
+            resultsContent.replaceChildren();
+        }
+        for (const field of [mccField, mncField, countrySelect]) {
+            field.addEventListener('input', clearResults);
+        }
+        countrySelect.addEventListener('change', clearResults);
+        for (const radio of modes) radio.onchange = () => {
+            const byCountry = radio.value === 'country';
+            mccSearchBox.style.display = byCountry ? 'none' : 'block';
+            countrySearchBox.style.display = byCountry ? 'block' : 'none';
+            clearResults();
+            if (byCountry && !countriesReady) loadCountries();
+        };
 
-        // 2. Load Countries with Choices.js for Search & Flags
         async function loadCountries() {
+            if (loadingCountries) return;
+            loadingCountries = true;
+            retryCountries.hidden = true;
+            btnCountrySearch.disabled = true;
+            countrySelect.replaceChildren(new Option('جارٍ تحميل الدول…', ''));
             try {
-                const res = await fetch('https://api.connecttag.app/v1/master-data/countries');
-                const data = await res.json();
-
-                if (data.success && data.result) {
-                    const sorted = data.result.sort((a, b) => (a.officialNameAr || '').localeCompare(b.officialNameAr || ''));
-
-                    const countryChoices = sorted.map(c => ({
-                        value: String(c.id),
-                        label: `${c.officialNameAr || c.officialNameEn} (+${c.dial})`,
-                        customProperties: {
-                            iso2: (c.iso3166Alpha2 || '').toLowerCase()
-                        }
-                    }));
-
+                const countries = await readList('countries');
+                if (!countries.length) throw new Error('No countries');
+                countries.sort((a, b) => (a.officialNameAr || '').localeCompare(b.officialNameAr || '', 'ar'));
+                countrySelect.replaceChildren(new Option('اختر الدولة', ''));
+                for (const country of countries) {
+                    const name = country.officialNameAr || country.officialNameEn;
+                    if (!name || country.id == null) continue;
+                    const dial = country.dial ? ' (+' + country.dial + ')' : '';
+                    countrySelect.add(new Option(name + dial, String(country.id)));
+                }
+                if (countrySelect.length < 2) throw new Error('Incomplete country list');
+                countriesReady = true;
+                if (window.Choices) {
                     choicesInstance = new Choices(countrySelect, {
-                        choices: countryChoices,
-                        searchEnabled: true,
-                        itemSelectText: '',
-                        noResultsText: 'لا توجد نتائج',
-                        noChoicesText: 'لا توجد خيارات متاحة',
-                        placeholder: true,
-                        placeholderValue: 'ابحث عن دولة...',
-                        callbackOnCreateTemplates: function(template) {
-                            return {
-                                choice: (classNames, data) => {
-                                    const flag = data.customProperties && data.customProperties.iso2
-                                        ? `<img src="https://flagcdn.com/w40/${data.customProperties.iso2}.png" class="choice-flag" alt="${data.label}" loading="lazy">`
-                                        : '';
-                                    return template(`
-                                        <div class="${classNames.item} ${classNames.itemChoice} ${data.disabled ? classNames.itemDisabled : classNames.itemSelectable}" data-select-text="${this.config.itemSelectText}" data-choice ${data.disabled ? 'aria-disabled="true"' : 'role="option"'} data-id="${data.id}" data-value="${data.value}">
-                                            ${flag} <span>${data.label}</span>
-                                        </div>
-                                    `);
-                                }
-                            };
-                        }
+                        searchEnabled: true, shouldSort: false, allowHTML: false,
+                        itemSelectText: '', noResultsText: 'لا توجد نتائج',
+                        noChoicesText: 'لا توجد خيارات متاحة', searchPlaceholderValue: 'ابحث عن دولة',
                     });
                 }
-            } catch(e) {
-                console.error("Failed to load countries:", e);
-                countrySelect.innerHTML = '<option value="">خطأ في تحميل القائمة</option>';
+            } catch {
+                if (!countriesReady) {
+                    countrySelect.replaceChildren(new Option('تعذّر تحميل قائمة الدول', ''));
+                    retryCountries.hidden = false;
+                }
+            } finally {
+                btnCountrySearch.disabled = busy || !countriesReady;
+                loadingCountries = false;
             }
         }
-        loadCountries();
-
-        // 3. Search Execution
+        retryCountries.onclick = loadCountries;
         btnMccSearch.onclick = () => performSearch('mcc');
         btnCountrySearch.onclick = () => performSearch('country');
+        for (const field of [mccField, mncField]) {
+            field.addEventListener('keydown', event => {
+                if (event.key === 'Enter') performSearch('mcc');
+            });
+        }
+
+        function setBusy(value) {
+            busy = value;
+            for (const field of [...modes, btnMccSearch, mccField, mncField]) field.disabled = value;
+            btnCountrySearch.disabled = value || !countriesReady;
+            if (choicesInstance) value ? choicesInstance.disable() : choicesInstance.enable();
+            else countrySelect.disabled = value;
+            resultsContent.setAttribute('aria-busy', String(value));
+        }
+
+        function message(title, text) {
+            const state = document.createElement('div');
+            state.className = 'empty-state';
+            const heading = document.createElement('h3');
+            heading.textContent = title;
+            const description = document.createElement('p');
+            description.textContent = text;
+            state.append(heading, description);
+            resultsContent.replaceChildren(state);
+        }
 
         async function performSearch(type) {
+            if (busy) return;
+            clearResults();
+            let filters;
+            if (type === 'mcc') {
+                try {
+                    filters = operatorCodes(mccField.value, mncField.value);
+                } catch (error) {
+                    feedback.textContent = error.message;
+                    return;
+                }
+            } else {
+                const countryId = countrySelect.value;
+                if (!countryId) {
+                    feedback.textContent = 'اختر دولة للبحث عن مشغّليها.';
+                    return;
+                }
+                filters = { countryId };
+            }
             if (!cfToken) {
-                if (window.showToast) window.showToast('يرجى إكمال التحقق الأمني أولاً', 'warn');
+                feedback.textContent = 'يرجى إكمال التحقق أولًا ثم الضغط على زر البحث.';
                 return;
             }
 
-            let url = 'https://api.connecttag.app/v1/master-data/operators?cf_token=' + cfToken;
-            if (type === 'mcc') {
-                const mcc = document.getElementById('mccInput').value.trim();
-                const mnc = document.getElementById('mncInput').value.trim();
-                if (!mcc) { if (window.showToast) window.showToast('أدخل رمز MCC', 'info'); return; }
-                url += `&mcc=${mcc}${mnc ? '&mnc='+mnc : ''}`;
-            } else {
-                const cid = choicesInstance ? choicesInstance.getValue(true) : countrySelect.value;
-                if (!cid) { if (window.showToast) window.showToast('اختر دولة', 'info'); return; }
-                url += `&countryId=${cid}`;
-            }
-
-            resultsContent.innerHTML = '<div class="text-center p-5"><div class="spinner-border text-primary" style="width: 3rem; height: 3rem;"></div><p class="mt-4 fw-bold text-muted">جاري سحب البيانات من السحابة...</p></div>';
-
+            setBusy(true);
+            feedback.textContent = 'جارٍ البحث في دليل المشغّلين…';
             try {
-                const response = await fetch(url);
-                const data = await response.json();
-                if (window.turnstile) turnstile.reset();
+                const list = await readList('operators', { cf_token: cfToken, ...filters });
+                if (list.length) renderResults(list);
+                else message('لا توجد نتائج مطابقة', 'جرّب رمز الدولة وحده أو ابحث باسم الدولة.');
+            } catch (error) {
+                if (error.status === 429) message('طلبات متقاربة', 'انتظر قليلًا ثم أعد البحث.');
+                else message('تعذّر تحميل بيانات المشغّلين', 'لم يكتمل البحث. تحقّق من اتصالك وأعد المحاولة.');
+            } finally {
+                feedback.textContent = '';
+                setBusy(false);
                 cfToken = '';
-
-                if (data.success && data.result && data.result.length > 0) {
-                    renderResults(data.result);
-                } else {
-                    resultsContent.innerHTML = '<div class="empty-state"><i class="fa-solid fa-magnifying-glass-chart"></i><h3>لا توجد نتائج</h3><p>لم نجد مشغلين مطابقين لبحثك. تأكد من صحة الأكواد المدخلة.</p></div>';
-                }
-            } catch(err) {
                 if (window.turnstile) turnstile.reset();
-                cfToken = '';
-                resultsContent.innerHTML = '<div class="empty-state text-danger"><i class="fa-solid fa-triangle-exclamation"></i><h3>خطأ في الاتصال</h3><p>فشل الوصول للخادم. يرجى المحاولة لاحقاً.</p></div>';
             }
+        }
+
+        function element(tag, className, label) {
+            const node = document.createElement(tag);
+            node.className = className;
+            if (label != null) node.textContent = label;
+            return node;
+        }
+
+        function copyButton(title, icon, value) {
+            const button = element('button', 'btn-action-round');
+            button.type = 'button';
+            button.title = title;
+            button.setAttribute('aria-label', title);
+            button.append(element('i', 'fa-solid ' + icon));
+            button.onclick = async () => {
+                try {
+                    await navigator.clipboard.writeText(value);
+                    feedback.textContent = 'تم النسخ.';
+                } catch {
+                    feedback.textContent = 'تعذّر النسخ إلى الحافظة.';
+                }
+            };
+            return button;
         }
 
         function renderResults(operators) {
-            resultsContent.innerHTML = `<div class="d-flex align-items-center gap-3 mb-4"><span class="badge bg-primary rounded-pill px-3">${operators.length}</span> <h3 class="fw-bold m-0" style="font-size:14px;">مشغلين تم العثور عليهم:</h3></div>`;
+            const heading = element('h3', 'fw-bold mb-4', 'عدد النتائج ' + operators.length);
+            resultsContent.replaceChildren(heading);
+            for (const op of operators) {
+                const card = element('article', 'operator-card');
+                const accent = element('div', 'card-accent-line');
+                accent.style.backgroundColor = op.color || '#006b98';
+                const row = element('div', 'operator-content');
+                const icon = element('div', 'op-icon-wrapper');
+                icon.style.color = accent.style.backgroundColor;
+                icon.append(element('i', 'fa-solid fa-tower-cell'));
 
-            operators.forEach((op, index) => {
-                const prefixes = op.prefixes ? op.prefixes.split(',').map(p => p.trim()).filter(Boolean) : [];
-                const mainColor = op.color || '#006b98';
-                const delay = index * 100;
-
-                const card = `
-                    <div class="operator-card" data-aos="fade-up" data-aos-delay="${delay}">
-                        <div class="card-accent-line" style="background: ${mainColor}"></div>
-                        <div class="operator-content">
-                            <div class="op-icon-wrapper" style="color: ${mainColor}">
-                                <i class="fa-solid fa-tower-cell"></i>
-                            </div>
-                            <div class="op-info">
-                                <div class="op-header">
-                                    <h3 class="op-name">${op.name || op.nameEn}</h3>
-                                    <span class="badge-country">
-                                        ${op.countryCode ? `<img src="https://flagcdn.com/w40/${op.countryCode.toLowerCase()}.png" class="country-flag" alt="${op.countryNameAr || op.countryNameEn || 'علم الدولة'}" loading="lazy">` : ''}
-                                        ${op.countryNameAr || op.countryNameEn || 'عالمي'}
-                                    </span>
-                                </div>
-                                <div class="op-stats">
-                                    <div class="stat-tag"><span>MCC:</span> <b>${op.mcc}</b></div>
-                                    <div class="stat-tag"><span>MNC:</span> <b>${op.mnc}</b></div>
-                                    ${op.code ? `<div class="stat-tag"><span>رمز:</span> <b>${op.code}</b></div>` : ''}
-                                    <div class="stat-tag"><span>النوع:</span> <b>${op.isOperator ? 'مزود خدمة' : 'افتراضي'}</b></div>
-                                </div>
-
-                                ${prefixes.length > 0 ? `
-                                    <div class="prefixes-box">
-                                        <span class="prefixes-title">البادئات المعتمدة:</span>
-                                        <div class="prefixes-list">
-                                            ${prefixes.map(p => `<span class="prefix-pill">${p}</span>`).join('')}
-                                        </div>
-                                    </div>
-                                ` : ''}
-                            </div>
-                            <div class="op-actions">
-                                <button class="btn-action-round" onclick="copyJson(${JSON.stringify(op).replace(/"/g, '&quot;')})" title="نسخ JSON">
-                                    <i class="fa-solid fa-code"></i>
-                                </button>
-                                ${prefixes.length > 0 ? `
-                                <button class="btn-action-round" onclick="copyRegex('${prefixes.join('|')}')" title="نسخ Regex">
-                                    <i class="fa-solid fa-terminal"></i>
-                                </button>
-                                ` : ''}
-                            </div>
-                        </div>
-                    </div>
-                `;
-                resultsContent.insertAdjacentHTML('beforeend', card);
-            });
-            if (window.AOS) AOS.refresh();
-        }
-
-        window.copyJson = (obj) => {
-            navigator.clipboard.writeText(JSON.stringify(obj, null, 2)).then(() => {
-                if (window.showToast) window.showToast('تم نسخ البيانات بصيغة JSON', 'success');
-            });
-        };
-
-        window.copyRegex = (pattern) => {
-            if (!pattern) {
-                if (window.showToast) window.showToast('لا تتوفر بادئات أرقام لهذا المشغل', 'warn');
-                return;
+                const info = element('div', 'op-info');
+                const header = element('div', 'op-header');
+                header.append(element('h4', 'op-name', op.name || op.nameEn || 'اسم المشغّل غير متاح'));
+                const country = element('span', 'badge-country', op.countryNameAr || op.countryNameEn || 'الدولة غير محددة');
+                if (/^[a-z]{2}$/i.test(op.countryCode)) {
+                    const flag = element('img', 'country-flag');
+                    flag.alt = '';
+                    flag.loading = 'lazy';
+                    flag.src = 'https://flagcdn.com/w40/' + op.countryCode.toLowerCase() + '.png';
+                    country.prepend(flag);
+                }
+                header.append(country);
+                const stats = element('div', 'op-stats');
+                const type = [true, 1, '1'].includes(op.isOperator) ? 'مزود خدمة'
+                    : [false, 0, '0'].includes(op.isOperator) ? 'افتراضي' : null;
+                for (const [name, value] of [['MCC', op.mcc], ['MNC', op.mnc], ['الرمز', op.code], ['النوع', type]]) {
+                    if (value == null || value === '') continue;
+                    const stat = element('span', 'stat-tag');
+                    stat.append(element('span', '', name), element('b', '', value));
+                    stats.append(stat);
+                }
+                info.append(header, stats);
+                const actions = element('div', 'op-actions');
+                actions.append(copyButton('نسخ JSON', 'fa-code', JSON.stringify(op, null, 2)));
+                const prefixes = String(op.prefixes ?? '').split(',').map(p => p.trim()).filter(Boolean);
+                if (prefixes.length) {
+                    const box = element('div', 'prefixes-box');
+                    const list = element('div', 'prefixes-list');
+                    for (const prefix of prefixes) list.append(element('span', 'prefix-pill', prefix));
+                    box.append(element('span', 'prefixes-title', 'البادئات المسجّلة'), list);
+                    info.append(box);
+                    if (prefixes.every(p => /^\+?\d+$/.test(p))) {
+                        const pattern = prefixes.map(p => p.replace('+', '\\+')).join('|');
+                        actions.append(copyButton('نسخ نمط البادئات', 'fa-terminal', '^(' + pattern + ')\\d+'));
+                    }
+                }
+                row.append(icon, info, actions);
+                card.append(accent, row);
+                resultsContent.append(card);
             }
-            const regex = `^(${pattern})\\d+`;
-            navigator.clipboard.writeText(regex).then(() => {
-                if (window.showToast) window.showToast('تم نسخ نمط Regex للبادئات', 'success');
-            });
-        };
+        }
     });
 </script>
 
