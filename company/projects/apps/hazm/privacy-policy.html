@@ -105,53 +105,35 @@
 
         <!-- القسم العربي -->
         <site-policy-section dir="rtl">
-            <p><strong>تطبيق:</strong> حزم (Hazm) · معرّف الحزمة: <code>org.connecttag.hazm</code> · تاريخ السريان: <strong>سبتمبر 2026</strong></p>
-            <p>توضح هذه السياسة كيفية تعامل <strong>شركة كونكت تاق (Connect Tag)</strong> مع البيانات والمعلومات عند استخدامك لتطبيق <strong>"حزم" (Hazm)</strong>. نؤكد أن حماية خصوصيتك وأمان بياناتك تمثل جوهر تصميم التطبيق وفلسفته الهندسية.</p>
-
-            <h2>1. المعالجة المحلية الكاملة (Offline-First)</h2>
-            <p>يعمل تطبيق "حزم" بنظام المعالجة المحلية بنسبة 100% على جهازك المحمول. لا يتصل التطبيق بأي خوادم خارجية تابعة لنا، ولا يحتوي على أدوات تحليلات طرف ثالث لتتبع سلوكك، ولا يطلب تسجيل الدخول أو إنشاء حساب.</p>
-
-            <h2>2. الصلاحيات والبيانات التي يعالجها التطبيق</h2>
-            <p>يقوم التطبيق بفحص معلومات النظام والتطبيقات المثبتة محلياً لتقديم التقارير الأمنية:</p>
-            <ul>
-                <li><strong>الوصول لقائمة التطبيقات المثبتة:</strong> يُستخدم حصرياً لعرض قائمة التطبيقات المثبتة على جهازك، قراءة بيانات الإصدار، وفحص التوقيعات والأذونات التي يطلبها كل تطبيق.</li>
-                <li><strong>إحصائيات استخدام التطبيقات:</strong> تُستخدم فقط وبموافقة صريحة منك لمعرفة التطبيقات النشطة في الخلفية وتتبع التغييرات الأمنية.</li>
-                <li><strong>بيانات الفحص واللقطات:</strong> تُحفظ كافة سجلات الفحص واللقطات في قاعدة بيانات محلية مشفرة ومخزنة داخل مساحة التخزين الخاصة بالتطبيق على هاتفك فقط.</li>
-            </ul>
-
-            <h2>3. عدم مشاركة البيانات أو بيعها</h2>
-            <p>نحن لا نجمع، ولا نخزن على خوادم، ولا نبيع، ولا نشارك أي بيانات شخصية أو معلومات عن التطبيقات المثبتة على هاتفك مع أي جهة أو طرف ثالث على الإطلاق.</p>
-
-            <h2>4. الاحتفاظ بالبيانات وحذفها</h2>
-            <p>تظل كافة السجلات والملاحظات واللقطات مخزنة على جهازك فقط. يمكنك حذف أي لقطة أو سجل من داخل التطبيق في أي وقت، كما يتم مسح كافة البيانات بشكل كامل وتلقائي بمجرد مسح بيانات التطبيق أو إلغاء تثبيته.</p>
-
-            <h2>5. التواصل والدعم</h2>
+            <p><strong>حزم (Hazm)</strong> من كونكت تاق (Connect Tag) · <bdi>org.connecttag.hazm</bdi> · آخر تحديث في 2 يناير 2027</p>
+            <h2>ما الذي يفحصه حزم على جهازك؟</h2>
+            <p>يحتاج حزم إلى الاطّلاع على التطبيقات المثبّتة لعرضها وتدقيق أذوناتها. يقرأ معلومات مثل اسم الحزمة وإصدارها ومكوّناتها وشهادات توقيعها والأذونات التي يتيح أندرويد الاطّلاع عليها. عند اختيار ملف APK يفحص حزم الملف على جهازك. لا تحتاج إلى حساب لإجراء الفحص.</p>
+            <p>إذا سمحت بالوصول إلى إحصاءات الاستخدام، يستفيد حزم منها لعرض معلومات عن نشاط التطبيقات. يمكنك إلغاء هذا الوصول من إعدادات أندرويد. يتيح إذن الإشعارات عرض التنبيهات عند تغيّر التطبيقات. وإذا طلبت إزالة تطبيق، يعرض أندرويد نافذة التأكيد.</p>
+            <h2>متى يتصل حزم بالإنترنت؟</h2>
+            <p>يجري تحليل الحزم محليًا. يتصل حزم بخدمات كونكت تاق عبر HTTPS لتحديث كتالوج التطبيقات وإعدادات التكامل الأمني. تتضمن طلبات التحديث معرّف حزم وإصداره وفئته وقد تتضمن معرّف نسخة الكتالوج المحفوظة، ولا ترفق قائمة التطبيقات المثبّتة أو محتوى ملفات APK أو نتائج الفحص. يظهر عنوان الاتصال ووقت الطلب لخوادم الخدمة وشبكة التوزيع أثناء نقل البيانات.</p>
+            <h2>التكامل والمشاركة</h2>
+            <p>عند توافر تطبيق متوافق وموثوق من منظومة كونكت تاق على الجهاز، قد يتبادل معه حزم معرّف الحزمة المعنية ومعلومات التهديد محليًا لعرض التقييم أو إرسال تنبيه أمني. إذا اخترت فتح صفحة تطبيق في المتجر أو مشاركة ملف أو تقرير، يتلقى التطبيق أو الموقع الذي تختاره المعلومات اللازمة لذلك. راجع محتوى التقرير والجهة المستلمة قبل المشاركة.</p>
+            <p>لا نبيع قائمة تطبيقاتك أو نتائج فحصك، ولا نستخدمها لاستهدافك بالإعلانات.</p>
+            <h2>الاحتفاظ بالبيانات وحذفها</h2>
+            <p>يحتفظ حزم بنتائج الفحص واللقطات والإعدادات داخل مساحة التطبيق على جهازك. يمكنك حذف بياناته المحلية بمسح مساحة تخزينه من إعدادات أندرويد أو بإلغاء تثبيته. تبقى النسخ التي صدّرتها إلى ملفات أو شاركتها خارج التطبيق في الوجهة التي اخترتها إلى أن تحذفها هناك.</p>
+            <h2>التواصل والدعم</h2>
             <p>لأي استفسارات حول سياسة الخصوصية، يرجى مراسلتنا عبر: <a href="mailto:support-apps@connecttag.org">support-apps@connecttag.org</a> أو <a href="mailto:info@connecttag.org">info@connecttag.org</a>.</p>
         </site-policy-section>
 
         <!-- English Section -->
         <site-policy-section dir="ltr">
-            <p><strong>App:</strong> Hazm · Package ID: <code>org.connecttag.hazm</code> · Effective Date: <strong>September 2026</strong></p>
-            <p>This policy explains how <strong>Connect Tag</strong> manages data when you use the <strong>Hazm</strong> application. User privacy and on-device security are core foundations of our architecture.</p>
-
-            <h2>1. 100% On-Device Processing (Offline-First)</h2>
-            <p>Hazm operates entirely on your device without cloud synchronization. It does not transmit device or app telemetry to external servers, uses zero third-party behavioral analytics, and does not require account registration.</p>
-
-            <h2>2. Permissions & Data Processing</h2>
-            <p>To provide security auditing and transparency, Hazm processes metadata strictly on your device:</p>
-            <ul>
-                <li><strong>Installed Applications Access:</strong> Used strictly to index installed apps, inspect cryptographic signatures, check version numbers, and audit declared permissions.</li>
-                <li><strong>Application Usage Statistics:</strong> Used only with explicit user grant to monitor background activity and app resource footprints.</li>
-                <li><strong>Audit Logs &amp; Snapshots:</strong> Stored strictly in a local encrypted database inside Hazm's sandboxed internal storage.</li>
-            </ul>
-
-            <h2>3. Zero Third-Party Sharing</h2>
-            <p>We do not collect, store remotely, sell, or disclose your personal data or list of installed applications to any third parties or advertisers.</p>
-
-            <h2>4. Data Retention & Deletion</h2>
-            <p>All reports, snapshots, and customized notes reside solely on your device. You can purge them at any time from within the app, and uninstalling Hazm removes all associated data permanently.</p>
-
-            <h2>5. Contact Us</h2>
+            <p><strong>Hazm</strong> by Connect Tag · <code>org.connecttag.hazm</code> · Updated January 2, 2027</p>
+            <h2>What Hazm checks on your device</h2>
+            <p>Hazm needs visibility into installed apps to list them and audit their permissions. It reads information available from Android, including package names, versions, components, signing certificates and permissions. If you select an APK file, Hazm inspects it on your device. Scanning does not require an account.</p>
+            <p>If you grant usage access, Hazm uses usage statistics to show app activity. You can revoke access in Android settings. Notification permission lets Hazm alert you to app changes. If you request an uninstall, Android asks you to confirm it.</p>
+            <h2>When Hazm connects to the internet</h2>
+            <p>Package analysis runs on your device. Hazm contacts Connect Tag services over HTTPS to refresh the app catalog and security integration settings. Update requests include Hazm’s own package identifier, version and edition, and may include a cached catalog version tag. These requests do not include your installed app list, APK contents or scan results. The service and its delivery network can see the connection IP address and request time.</p>
+            <h2>Integration and sharing</h2>
+            <p>When a compatible, trusted Connect Tag app is installed, Hazm may exchange the relevant package identifier and threat information locally with it to display an assessment or send a security alert. If you open a store listing or share a file or report, the app or site you choose receives the information needed for that action. Check the contents and recipient before sharing.</p>
+            <p>We do not sell your installed app list or scan results or use them for targeted advertising.</p>
+            <h2>Retention and deletion</h2>
+            <p>Hazm stores scan results, snapshots and settings in its own storage on your device. Clear Hazm’s storage in Android settings or uninstall it to remove its local data. Files you export or share outside Hazm remain at their destination until deleted there.</p>
+            <h2>Contact and support</h2>
             <p>For any privacy inquiries or assistance, please reach out to us at: <a href="mailto:support-apps@connecttag.org">support-apps@connecttag.org</a> or <a href="mailto:info@connecttag.org">info@connecttag.org</a>.</p>
         </site-policy-section>
 
