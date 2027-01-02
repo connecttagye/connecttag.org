@@ -105,58 +105,50 @@
 
         <!-- القسم العربي -->
         <site-policy-section dir="rtl">
-            <p><strong>تطبيق:</strong> مِقياس (NetworkTool) · معرّف الحزمة: <code>org.connecttag.networktool</code> · تاريخ السريان: <strong>سبتمبر 2026</strong></p>
-            <p>توضح هذه السياسة كيفية تعامل <strong>شركة كونكت تاق (Connect Tag)</strong> مع البيانات والمعلومات عند استخدامك لتطبيق <strong>"مِقياس" (NetworkTool)</strong>. نحن نؤمن بأن أدوات فحص الشبكات والتشخيص يجب أن تكون آمنة، شفافة، وتحترم خصوصية المستخدم بنسبة 100%.</p>
-
-            <h2>1. المعالجة المحلية وسرية الفحص (Local &amp; Private)</h2>
-            <p>يعمل تطبيق "مِقياس" بمبدأ المعالجة المباشرة والخاصة؛ حيث تُجرى كافة عمليات فحص الشبكة المحلية، فحص المنافذ، واستعلامات الاتصال محلياً من هاتفك إلى العناوين التي تطلب فحصها. لا يتصل التطبيق بأي خوادم خارجية تابعة لنا لتسجيل قياساتك، ولا يحتوي على برمجيات تتبع سلوكي لطرف ثالث، ولا يتطلب إنشاء حساب أو تسجيل دخول.</p>
-
-            <h2>2. الأذونات وطبيعة البيانات التي يعالجها التطبيق</h2>
-            <p>لتقديم وظائفه التشخيصية والهندسية، يحتاج التطبيق إلى الأذونات الوظيفية التالية:</p>
+            <p><strong>مِقياس - أدوات الشبكة</strong> · <bdi>org.connecttag.networktool</bdi> · آخر تحديث في 2 يناير 2027</p>
+            <p>تشرح هذه الصفحة كيف يتعامل تطبيق مِقياس من كونكت تاق مع معلومات اتصالك عند استخدام أدوات الشبكة على Android. لا يحتاج التطبيق إلى حساب، ولا يتضمن التطبيق إعلانات أو مكتبات تحليلات إعلانية.</p>
+            <h2>معلومات الاتصال على الجهاز</h2>
+            <p>يقرأ مِقياس حالة الاتصال ونوعه، وعنوان الشبكة المحلي والبوابة وقناع الشبكة وخوادم DNS، وما يتيحه النظام من معلومات شبكة Wi-Fi مثل اسمها وسرعة الارتباط. يطلب أذونات الاتصال بالإنترنت وقراءة حالة الشبكة وWi-Fi والتحكم في استقبال البث المتعدد عبر Wi-Fi. ولا يطلب الوصول إلى جهات الاتصال أو الصور أو مستشعر الموقع الجغرافي.</p>
+            <h2>متى تتصل الأدوات بخدمات خارجية؟</h2>
+            <p>تقتصر الشاشة الرئيسية افتراضيًا على معلومات الشبكة المحلية. إذا أوقفت خيار «عرض بيانات الشبكة المحلية فقط في الرئيسية»، قد تستخدم الشاشة خدمة <bdi>ipwho.is</bdi> لمعرفة عنوان IP العام ومزوّد الخدمة. يمكنك إعادة تفعيل الخيار في الإعدادات. لا يمنع هذا الخيار الاتصال عند استخدام أداة تتطلب الإنترنت.</p>
             <ul>
-                <li><strong>الاتصال بالإنترنت وفحص حالة الشبكة:</strong> يُستخدم حصرياً لإرسال حزم الفحص (مثل Ping و Traceroute)، إجراء اختبار سرعة الإنترنت، والتحقق من نوع الاتصال النشط (Wi-Fi أو بيانات خلوية).</li>
-                <li><strong>الموقع الجغرافي التقريبي:</strong> يُطلب هذا الإذن فقط لأن نظام التشغيل أندرويد يشترطه أمنياً لتمكين التطبيقات من قراءة اسم شبكة Wi-Fi المتصل بها (SSID) ومعرف الراوتر أثناء فحص الشبكة المحلية. نؤكد أن التطبيق لا يحدد موقعك الجغرافي الفعلي، ولا يتتبع تحركاتك، ولا يخزن أي إحداثيات مكانية.</li>
-                <li><strong>إرسال حزم الشبكة المحلية (Multicast &amp; UDP):</strong> يُستخدم حصرياً لإرسال حزم الإيقاظ السحرية لتشغيل الأجهزة عن بُعد (Wake-on-LAN)، وكشف أجهزة الشبكة المحلية المتصلة.</li>
-                <li><strong>إذن الاهتزاز والتغذية اللمسية:</strong> يُستخدم لتقديم تنبيهات واستجابة لمسية خفيفة عند اكتمال عمليات الفحص واختبار السرعة.</li>
-                <li><strong>بيانات الفحص وسجل الأجهزة المحفوظة:</strong> تُحفظ إعداداتك وقائمة الأجهزة التي اخترت حفظها في مساحة التخزين الخاصة والمعزولة للتطبيق على جهازك فقط.</li>
+            <li>عند طلب معلومات عنوان IP، قد ترسل الأداة العنوان إلى <bdi>ipwho.is</bdi> أو <bdi>ipinfo.io</bdi>. إذا ظهر موقع جغرافي فهو تقدير اعتمادًا على عنوان IP، وقد يختلف عن موقع الجهاز الفعلي.</li>
+            <li>قد يمر الاستعلام عن نطاق عبر محلل DNS في جهازك أو عبر خدمتي <bdi>dns.google</bdi> و<bdi>cloudflare-dns.com</bdi>. وقد تتلقى <bdi>rdap.org</bdi> و<bdi>whois.as207960.net</bdi> اسم النطاق عند طلب بيانات تسجيله.</li>
+            <li>يقيس اختبار السرعة الاستجابة وينزّل بيانات اختبار من Cloudflare أو OVH ويرسل بيانات اختبار مولدة إلى Cloudflare. يستهلك الاختبار من باقة الإنترنت. لا يحتاج إلى قراءة ملفاتك.</li>
+            <li>تتصل أدوات التشخيص بالأجهزة والخوادم التي تحددها، وقد تظهر للوجهة بيانات الاتصال ومنها عنوان IP. عند تشغيل إحدى أدوات الشبكة المحلية قد تتبادل رسائل مع الأجهزة ضمن الشبكة. استخدم الأدوات فقط حيث تملك الإذن.</li>
             </ul>
-
-            <h2>3. عدم جمع البيانات الشخصية أو بيعها</h2>
-            <p>نحن لا نجمع، ولا نخزن على خوادم، ولا نبيع، ولا نشارك أي عناوين IP خاصة بشبكتك، أو أسماء أجهزتك، أو نتائج اختبارات السرعة مع أي جهات خارجية أو معلنين.</p>
-
-            <h2>4. الاحتفاظ بالبيانات وحذفها</h2>
-            <p>تبقى كافة سجلات الفحص والأجهزة المحفوظة مخزنة محلياً على جهازك. يمكنك حذف أي جهاز مسجل أو مسح السجلات من داخل إعدادات التطبيق في أي وقت، كما يتم مسح كافة البيانات بشكل نهائي وتلقائي بمجرد مسح بيانات التطبيق أو إلغاء تثبيته من هاتفك.</p>
-
-            <h2>5. التواصل والدعم</h2>
-            <p>لأي استفسارات حول سياسة الخصوصية أو أدوات التطبيق، يمكنك مراسلتنا عبر: <a href="mailto:support-apps@connecttag.org">support-apps@connecttag.org</a> أو <a href="mailto:info@connecttag.org">info@connecttag.org</a>.</p>
+            <p>تستخدم استعلامات خدمات الويب المذكورة اتصال HTTPS. تستخدم بعض أدوات الشبكة بروتوكولات أخرى قد لا تُشفّر بياناتها. قد تحتفظ الجهات التي تتصل بها بسجلات تتضمن عنوان الاتصال ووقت الطلب والاستعلام وفق سياساتها. لا تُدخل كلمات مرور أو معلومات سرية في حقول الاستعلام.</p>
+            <h2>التخزين والحذف</h2>
+            <p>يحتفظ مِقياس بإعداداتك وآخر 50 بحثًا وبيانات الأجهزة التي تختار حفظها للإيقاظ عبر الشبكة، مثل اسم الجهاز وعنوان MAC وعنوان البث والمنفذ، في مساحة التطبيق الخاصة. قد تدخل هذه البيانات ضمن النسخ الاحتياطية للنظام حسب إعدادات جهازك. تُحفظ نتائج بعض الاستعلامات مؤقتًا في الذاكرة أثناء التشغيل.</p>
+            <p>يمكنك حذف استعلام أو مسح السجل وحذف الأجهزة المحفوظة من داخل التطبيق، أو مسح بيانات مِقياس من إعدادات Android لإزالة النسخة المحلية. يمكنك إدارة النسخ الاحتياطية من إعدادات النظام أو حساب النسخ الاحتياطي. لا يؤدي مسح بيانات الجهاز إلى إزالة السجلات التي قد تحتفظ بها خدمات خارجية.</p>
+            <h2>المشاركة الاختيارية</h2>
+            <p>إذا نسخت نتيجة إلى الحافظة أو شاركت تقريرًا أو فتحت إحداثيات في تطبيق خرائط، تنتقل المعلومات التي اخترتها إلى الحافظة أو التطبيق المستلم. راجع محتوى التقرير والجهة المستلمة قبل الإرسال.</p>
+            <h2>التواصل بشأن الخصوصية</h2>
+            <p>للاستفسار عن بيانات التطبيق، راسل كونكت تاق على <a href="mailto:support@connecttag.org"><bdi>support@connecttag.org</bdi></a>. سنحدّث تاريخ هذه الصفحة عند تغيير السياسة.</p>
         </site-policy-section>
 
         <!-- English Section -->
         <site-policy-section dir="ltr">
-            <p><strong>App:</strong> NetworkTool · Package ID: <code>org.connecttag.networktool</code> · Effective Date: <strong>September 2026</strong></p>
-            <p>This privacy policy outlines how <strong>Connect Tag</strong> handles network diagnostic data and permissions within the <strong>NetworkTool (Meqyas)</strong> application. Preserving user privacy and maintaining secure on-device operations are central to our product engineering.</p>
-
-            <h2>1. Direct &amp; Private On-Device Processing</h2>
-            <p>NetworkTool performs all network diagnostics, port probing, LAN scanning, and socket connectivity tests directly from your device. The application does not relay your diagnostic telemetry or IP logs to external company servers, does not integrate third-party behavior analytics, and requires no account registration.</p>
-
-            <h2>2. Permissions &amp; Data Utilization</h2>
-            <p>To deliver diagnostic network utility features, NetworkTool utilizes the following permissions strictly for their functional purpose:</p>
+            <p><strong>Meqyas – Network Tools</strong> · org.connecttag.networktool · Updated January 2, 2027</p>
+            <p>This policy explains how Connect Tag’s Meqyas app uses connection information on Android. The app requires no account and contains no ads or advertising analytics.</p>
+            <h2>Connection information on your device</h2>
+            <p>Meqyas reads connection status and type, your local address, gateway, subnet mask, DNS servers and Wi-Fi details available from Android, such as network name and link speed. It uses internet access, network and Wi-Fi status, and Wi-Fi multicast reception. It does not request access to contacts, photos or device location.</p>
+            <h2>When tools contact external services</h2>
+            <p>The home screen shows local network information by default. If you turn off the local-only home screen option, the app may contact ipwho.is to identify your public IP address and provider. You can turn this setting back on at any time. Internet tools still make requests when you use them.</p>
             <ul>
-                <li><strong>Network Access &amp; Connection State:</strong> Used exclusively to execute network tests (Ping, Traceroute, DNS lookup, Speed Test) and monitor whether the active link is Wi-Fi or cellular.</li>
-                <li><strong>Approximate Location Access:</strong> Required strictly by the Android operating system to allow apps to discover Wi-Fi access point identifiers (SSID) and execute local subnet scans. NetworkTool does not track, record, or transmit physical GPS coordinates.</li>
-                <li><strong>Local Network Multicast &amp; UDP Packets:</strong> Used to transmit Wake-on-LAN magic packets and discover responsive devices within your local private subnet.</li>
-                <li><strong>Vibration &amp; Haptic Feedback Permission:</strong> Provides subtle tactile feedback upon completion of diagnostic tasks and speed tests.</li>
-                <li><strong>Saved Device Lists &amp; Settings:</strong> Stored strictly in sandboxed local app preferences on your device only.</li>
+            <li>IP lookups may send the address you enter to ipwho.is or ipinfo.io. Location estimates use the IP address and may differ from your device’s location.</li>
+            <li>Domain queries may use your device’s DNS resolver, dns.google or cloudflare-dns.com. Registration lookups may send the domain to rdap.org or whois.as207960.net.</li>
+            <li>Speed tests measure response time, download test data from Cloudflare or OVH, and upload generated data to Cloudflare. Tests use your data allowance and do not read your files.</li>
+            <li>Diagnostic tools contact the devices and servers you specify. These destinations can see your connection address. Local tools may exchange messages with devices on your network. Only test networks and devices you have permission to use.</li>
             </ul>
-
-            <h2>3. Zero Third-Party Sharing</h2>
-            <p>We do not collect, remotely store, sell, or disclose your IP addresses, network infrastructure topology, or diagnostic metrics to any third parties or advertisers.</p>
-
-            <h2>4. Data Retention &amp; Deletion</h2>
-            <p>All saved devices, historical benchmarks, and configuration parameters reside solely on your device. You can purge them at any time from within the application, and uninstalling NetworkTool immediately and permanently removes all stored data.</p>
-
-            <h2>5. Contact Us</h2>
-            <p>For inquiries or assistance regarding this privacy policy, please contact our team at: <a href="mailto:support-apps@connecttag.org">support-apps@connecttag.org</a> or <a href="mailto:info@connecttag.org">info@connecttag.org</a>.</p>
+            <p>These web service queries use HTTPS. Some other network protocols may send unencrypted data. Providers may log your IP address, request time and query under their own policies. Keep passwords and sensitive information out of queries.</p>
+            <h2>Storage and deletion</h2>
+            <p>The app stores settings, the last 50 searches and devices you save for Wake-on-LAN, including their names, MAC addresses, broadcast addresses and ports, in private app storage. Android backups may include this data depending on your settings. Some results are cached in memory while the app runs.</p>
+            <p>Delete individual searches, clear history or remove saved devices in the app. Clear app data in Android settings to remove the local copy. Manage backups through your system or backup account. Deleting local data does not erase records held by external services.</p>
+            <h2>Optional sharing</h2>
+            <p>Copying a result, sharing a report or opening coordinates in a maps app sends the information you choose to the clipboard or the receiving app. Check the report and destination first.</p>
+            <h2>Privacy contact</h2>
+            <p>Contact Connect Tag at <a href="mailto:support@connecttag.org">support@connecttag.org</a> with questions. We update the date on this page when the policy changes.</p>
         </site-policy-section>
 
     </div>
