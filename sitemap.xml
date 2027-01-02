@@ -183,7 +183,7 @@
   </url>
   <url>
     <loc>https://connecttag.org/company/projects/apps/</loc>
-    <lastmod>2026-08-17</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -2149,6 +2149,36 @@
     <image:image>
       <image:loc>https://connecttag.org/company/projects/apps/mizan-pro/assets/img/icon-512.png</image:loc>
       <image:title>شروط الاستخدام - نظام ميزان برو | كونكت تاق</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://connecttag.org/company/projects/apps/raseed/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://connecttag.org/company/projects/apps/raseed/assets/img/icon-512.png</image:loc>
+      <image:title>رصيد – المحاسبة والفواتير دون إنترنت | كونكت تاق</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://connecttag.org/company/projects/apps/raseed/privacy-policy</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://connecttag.org/company/projects/apps/raseed/assets/img/icon-512.png</image:loc>
+      <image:title>سياسة الخصوصية – رصيد | كونكت تاق</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://connecttag.org/company/projects/apps/raseed/terms-of-use</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <image:image>
+      <image:loc>https://connecttag.org/company/projects/apps/raseed/assets/img/icon-512.png</image:loc>
+      <image:title>شروط الاستخدام – رصيد | كونكت تاق</image:title>
     </image:image>
   </url>
   <url>

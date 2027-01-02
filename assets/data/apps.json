@@ -1034,5 +1034,33 @@
     "supportEmail": "support@connecttag.org",
     "isCustomClient": false,
     "isEnterprise": false
+  },
+  "raseed": {
+    "id": "raseed",
+    "title": "رصيد",
+    "subtitle": "Raseed",
+    "price": "مجاني",
+    "priceSub": "تطبيق مجاني",
+    "category": "المحاسبة والفواتير",
+    "categoryIcon": "fa-solid fa-calculator",
+    "targetLabel": "الفئة العمرية",
+    "targetValue": "+18",
+    "targetSub": "من 18 سنة",
+    "platform": "Android",
+    "platformSub": "8.1+",
+    "platformInfo": "Android",
+    "platformIcon": "fa-brands fa-android",
+    "languages": "العربية",
+    "languagesSub": "مع دعم الإنجليزية",
+    "size": "—",
+    "developer": "شركة كونكت تاق",
+    "audience": "أصحاب الأعمال والمحاسبون من عمر 18 سنة",
+    "packageId": "org.connecttag.raseed",
+    "privacyPolicyUrl": "https://connecttag.org/company/projects/apps/raseed/privacy-policy",
+    "termsOfUseUrl": "https://connecttag.org/company/projects/apps/raseed/terms-of-use",
+    "deleteDataUrl": null,
+    "supportEmail": "support@connecttag.org",
+    "isCustomClient": false,
+    "isEnterprise": false
   }
 }
