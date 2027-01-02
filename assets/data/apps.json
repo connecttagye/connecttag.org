@@ -978,5 +978,33 @@
     "supportEmail": null,
     "isCustomClient": false,
     "isEnterprise": false
+  },
+  "tunnel-key": {
+    "id": "tunnel-key",
+    "title": "مفتاح النفق",
+    "subtitle": "Tunnel Key",
+    "price": "مجاني",
+    "priceSub": "تطبيق مجاني",
+    "category": "أدوات الشبكات",
+    "categoryIcon": "fa-solid fa-key",
+    "targetLabel": "الفئة العمرية",
+    "targetValue": "+13",
+    "targetSub": "من 13 سنة",
+    "platform": "Android",
+    "platformSub": "8.0+",
+    "platformInfo": "Android",
+    "platformIcon": "fa-brands fa-android",
+    "languages": "العربية",
+    "languagesSub": "مع دعم الإنجليزية",
+    "size": "12.5",
+    "developer": "شركة كونكت تاق",
+    "audience": "مستخدمو الشبكات",
+    "packageId": "org.connecttag.wireguard.tool",
+    "privacyPolicyUrl": "https://connecttag.org/company/projects/apps/tunnel-key/privacy-policy",
+    "termsOfUseUrl": "https://connecttag.org/company/projects/apps/tunnel-key/terms-of-use",
+    "deleteDataUrl": null,
+    "supportEmail": "support@connecttag.org",
+    "isCustomClient": false,
+    "isEnterprise": false
   }
 }
