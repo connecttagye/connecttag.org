@@ -1006,5 +1006,33 @@
     "supportEmail": "support@connecttag.org",
     "isCustomClient": false,
     "isEnterprise": false
+  },
+  "jaydaa": {
+    "id": "jaydaa",
+    "title": "جيداء",
+    "subtitle": "Jaydaa",
+    "price": "مجاني",
+    "priceSub": "تطبيق مجاني",
+    "category": "نمط حياة",
+    "categoryIcon": "fa-solid fa-heart",
+    "targetLabel": "الفئة العمرية",
+    "targetValue": "+13",
+    "targetSub": "من 13 سنة",
+    "platform": "Android",
+    "platformSub": "8.0+",
+    "platformInfo": "Android",
+    "platformIcon": "fa-brands fa-android",
+    "languages": "العربية",
+    "languagesSub": "مع دعم الإنجليزية",
+    "size": "—",
+    "developer": "شركة كونكت تاق",
+    "audience": "من عمر 13 سنة",
+    "packageId": "org.connecttag.jaydaa",
+    "privacyPolicyUrl": "https://connecttag.org/company/projects/apps/jaydaa/privacy-policy",
+    "termsOfUseUrl": "https://connecttag.org/company/projects/apps/jaydaa/terms-of-use",
+    "deleteDataUrl": null,
+    "supportEmail": "support@connecttag.org",
+    "isCustomClient": false,
+    "isEnterprise": false
   }
 }
