@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>سياسة الخصوصية - تطبيق مطور (Developer) | كونكت تاق</title>
-<meta name="description" content="وثيقة سياسة الخصوصية الرسمية لتطبيق مطور (Developer). التزام كامل بالمعالجة المحلية وانعدام جمع البيانات والامتثال لمعايير Google Play 2026.">
+<meta name="description" content="تعرف على البيانات التي يحفظها تطبيق مطوّر على جهازك، وما ترسله عند استخدام طلبات API وبوتات تيليجرام، وكيفية حذف السجلات المحلية.">
 <link rel="canonical" href="https://connecttag.org/company/projects/apps/developer-tool/privacy-policy" />
   <link rel="alternate" type="application/rss+xml" title="مدونة كونكت تاق التقنية (RSS)" href="https://connecttag.org/feed.xml">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://connecttag.org/company/projects/apps/developer-tool/privacy-policy" />
 <meta property="og:type" content="website">
 <meta property="og:title" content="سياسة الخصوصية - تطبيق مطور (Developer) | كونكت تاق">
-<meta property="og:description" content="سياسة الخصوصية الرسمية لتطبيق مطور والتزامنا الكامل بالمعالجة المحلية وانعدام جمع البيانات الشخصية." />
+<meta property="og:description" content="تعرف على البيانات التي يحفظها تطبيق مطوّر على جهازك، وما ترسله عند استخدام طلبات API وبوتات تيليجرام، وكيفية حذف السجلات المحلية." />
 <meta property="og:image" content="https://connecttag.org/company/projects/apps/developer-tool/assets/img/icon-512.png?v=1.1.44">
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
@@ -27,7 +27,7 @@
 <meta name="twitter:creator" content="@connecttagye" />
 <meta name="twitter:url" content="https://connecttag.org/company/projects/apps/developer-tool/privacy-policy" />
 <meta name="twitter:title" content="سياسة الخصوصية - تطبيق مطور (Developer) | كونكت تاق">
-<meta name="twitter:description" content="سياسة الخصوصية الرسمية لتطبيق مطور والتزامنا الكامل بالمعالجة المحلية وانعدام جمع البيانات الشخصية." />
+<meta name="twitter:description" content="تعرف على البيانات التي يحفظها تطبيق مطوّر على جهازك، وما ترسله عند استخدام طلبات API وبوتات تيليجرام، وكيفية حذف السجلات المحلية." />
 <meta name="twitter:image" content="https://connecttag.org/company/projects/apps/developer-tool/assets/img/icon-512.png?v=1.1.44" />
 <meta name="twitter:image:alt" content="أيقونة تطبيق مطور" />
   <link rel="preload" as="font" type="font/woff2" href="https://connecttag.org/assets/fonts/cairo-arabic.woff2?v=1.1.60" crossorigin>
@@ -105,91 +105,39 @@
         <site-breadcrumb items='[{"title":"الرئيسية","url":"https://connecttag.org/"},{"title":"الشركة","url":"https://connecttag.org/company/"},{"title":"أعمالنا","url":"https://connecttag.org/company/projects/"},{"title":"التطبيقات","url":"https://connecttag.org/company/projects/apps/"},{"title":"مطور","url":"https://connecttag.org/company/projects/apps/developer-tool/"},{"title":"سياسة الخصوصية","url":"https://connecttag.org/company/projects/apps/developer-tool/privacy-policy"}]'></site-breadcrumb>
 
         <site-policy-section dir="rtl">
-            <p><strong>تطبيق:</strong> مطور (Developer) · تاريخ السريان: <strong>سبتمبر 2026</strong></p>
-
-            <h2>1. مقدمة والتزام بالخصوصية</h2>
-            <p>نحن في <strong>ConnectTag</strong> نولي أهمية قصوى لخصوصيتك وسرية بياناتك البرمجية. تم تصميم تطبيق <strong>"مطور" (Developer)</strong> ليكون أداة هندسية آمنة ومحلية بالكامل (Offline-First) لمساعدة المطورين ومهندسي البرمجيات في مهامهم اليومية دون المساس ببياناتهم أو مشاركتها مع أي جهة خارجية.</p>
-
-            <div class="alert alert-info" style="background-color: #f0f7ff; border-right: 4px solid #0052cc; color: #102b4c; padding: 15px; border-radius: 8px; margin: 20px 0;">
-                <p style="margin: 0; font-weight: 600;">💡 توضح هذه الوثيقة التزامنا الكامل بسياسات مطوري متجر Google Play، واللائحة الأوروبية العامة لحماية البيانات (GDPR)، وقانون خصوصية المستهلك في كاليفورنيا (CCPA).</p>
-            </div>
-
-            <h2>2. انعدام جمع البيانات الشخصية (Zero Data Collection)</h2>
-            <p>تطبيق "مطور" <strong>لا يقوم بجمع أو تسجيل أو مشاركة أو بيع أي بيانات شخصية أو معلومات تعريفية</strong> للمستخدمين نهائياً. وبشكل خاص:</p>
+            <p><strong>تطبيق مطوّر من كونكت تاق</strong> · آخر تحديث 2 يناير 2027</p>
+            <h2>ما الذي يبقى على جهازك؟</h2>
+            <p>لا تحتاج إلى حساب لدى كونكت تاق. يعمل تنسيق JSON وتحويل الألوان وفحص النصوص محليًا. لا ترسل هذه الأدوات مدخلاتك إلى خوادم كونكت تاق. لا نبيع بياناتك ولا نستخدم أدوات تتبّع إعلانية أو تحليلات سلوكية في التطبيق.</p>
+            <h2>متى تتصل بخادم خارجي؟</h2>
             <ul>
-                <li><strong>لا توجد حسابات أو تسجيل دخول:</strong> لا يتطلب التطبيق إدخال اسم، بريد إلكتروني، أو رقم هاتف لاستخدامه.</li>
-                <li><strong>معالجة محلية 100%:</strong> جميع عمليات التشفير (AES, DES)، وتنسيق نصوص JSON، واختبار التعبيرات النمطية (RegEx)، وفك رموز JWT، وتحويل ملفات SVG تتم كلياً داخل ذاكرة هاتفك (Client-side RAM).</li>
-                <li><strong>انعدام أدوات التتبع:</strong> لا يحتوي التطبيق على أي مكتبات لتحليل سلوك المستخدم أو إعلانات تجارية (No Google Analytics, Firebase Analytics, or AdMob).</li>
+                <li><strong>طلبات API.</strong> عندما ترسل طلبًا، يستلم الخادم الذي تختاره عنوان الطلب ومعلماته والترويسات ومحتوى الطلب وأي بيانات مصادقة أدرجتها. يمكن للخادم رؤية عنوان الإنترنت لجهازك. راجع الوجهة والبيانات قبل الإرسال، واستخدم اتصالًا مشفّرًا عند إرسال معلومات خاصة.</li>
+                <li><strong>بوتات تيليجرام.</strong> عند تنفيذ عملية، يتلقى تيليجرام رمز البوت والبيانات اللازمة لها، مثل معرّف المحادثة ونص الرسالة أو رابط الويب هوك. يتصل فحص الرابط بالخادم المحدد. إذا ربطت البوت بويب هوك، يرسل تيليجرام تحديثات البوت إلى ذلك الخادم حتى تغيّر الربط أو تلغيه.</li>
+                <li><strong>المعاينة والروابط.</strong> قد تحمّل صفحات الويب التي تعاينها موارد من عناوين مذكورة في الكود. عند فتح رابط خارجي، يتولى المتصفح أو التطبيق المختار معالجة الرابط.</li>
             </ul>
-
-            <h2>3. إقرار أمان البيانات (Data Safety)</h2>
-            <p>وفقاً لمعايير أمان البيانات المعتمدة في متجر Google Play، نؤكد أن تطبيق "مطور":</p>
-            <ul>
-                <li><strong>لا يجمع ولا يشارك</strong> أي بيانات شخصية (مثل الاسم أو البريد أو الهاتف).</li>
-                <li><strong>لا يصل</strong> إلى الموقع الجغرافي أو الصور أو مقاطع الفيديو أو الملفات الخاصة بالجهاز.</li>
-                <li><strong>لا يحتوي</strong> على أي معرفات تتبع إعلانية أو مكتبات تحليل نشاط المستخدم.</li>
-            </ul>
-
-            <h2>4. حفظ البيانات وسجلات المشاريع وحذفها</h2>
-            <p>يوفر التطبيق خيار حفظ المشاريع (مثل إعدادات سياسات الخصوصية المولدة، وبوتات تيليجرام المحفوظة). يتم حفظ هذه البيانات حصرياً داخل قاعدة بيانات محلية آمنة ومعزولة ضمن مساحة التخزين الخاصة بالتطبيق داخل جهازك:</p>
-            <ul>
-                <li><strong>الحذف الفوري:</strong> يمكنك حذف أي مشروع أو بوت محفوظ مباشرة من داخل واجهة التطبيق.</li>
-                <li><strong>مسح البيانات الشامل:</strong> يؤدي مسح بيانات التطبيق من إعدادات أندرويد (Clear Data) أو إلغاء تثبيت التطبيق إلى حذف كافة السجلات المحلية نهائياً وفورياً دون بقاء أي أثر لها.</li>
-            </ul>
-
-            <h2>5. خصوصية الأطفال (COPPA Compliance)</h2>
-            <p>تطبيق "مطور" موجه لمهندسي البرمجيات والتقنيين والبالغين، وهو لا يجمع أي معلومات عن الأطفال دون سن 13 عاماً متوافقاً تماماً مع قانون حماية خصوصية الأطفال على الإنترنت (COPPA).</p>
-
-            <h2>6. التواصل والاستفسارات</h2>
-            <p>إذا كانت لديك أي أسئلة أو استفسارات بخصوص سياسة الخصوصية هذه، يسعدنا تواصلك معنا عبر:</p>
-            <ul>
-                <li><strong>البريد الإلكتروني:</strong> developer@connecttag.org</li>
-                <li><strong>الموقع الرسمي:</strong> <a href="https://connecttag.org" target="_blank" rel="noopener">https://connecttag.org</a></li>
-            </ul>
+            <p>تخضع البيانات المرسلة لسياسة الجهة المستقبلة، ومنها <a href="https://telegram.org/privacy">سياسة خصوصية تيليجرام</a>. قد تتضمن أوامر cURL المنسوخة معلومات مصادقة. راجعها قبل مشاركتها.</p>
+            <h2>الحفظ والحذف</h2>
+            <p>يحتفظ التطبيق في مساحته الخاصة على جهازك بالمشاريع التي تحفظها وإعدادات البوت، بما فيها رمز البوت المحفوظ. يحتفظ أيضًا بسجل محلي لآخر 500 عملية بوت، يشمل وقت العملية ونوعها ونتيجتها، وقد يشمل اسم البوت ومعرّف الرسالة. يمكنك حذف المشاريع والبوتات المحفوظة ومسح سجل العمليات من التطبيق.</p>
+            <p>يمكنك إزالة بيانات التطبيق المحلية بمسح مساحة تخزينه من إعدادات أندرويد أو بإلغاء تثبيته. لا يحذف ذلك البيانات التي استلمتها الخدمات الخارجية ولا يلغي ربط الويب هوك. ألغِ الربط من أدوات البوت أو من خلال تيليجرام، وراجع الجهة المستقبلة بشأن حذف البيانات لديها.</p>
+            <h2>الأطفال والتواصل</h2>
+            <p>صُمّم التطبيق للمطوّرين ولا نستهدف الأطفال دون 13 عامًا. للاستفسار عن الخصوصية راسل كونكت تاق عبر <a href="mailto:developer@connecttag.org">developer@connecttag.org</a>. تجنّب إرفاق كلمات المرور ورموز البوتات.</p>
         </site-policy-section>
 
         <site-policy-section dir="ltr">
-            <p><strong>App:</strong> Developer · Effective Date: <strong>September 2026</strong></p>
-
-            <h2>1. Introduction &amp; Privacy Commitment</h2>
-            <p>At <strong>ConnectTag</strong>, we take the confidentiality of your development data seriously. The <strong>Developer</strong> mobile application is engineered as an offline-first, client-side workstation designed to help software engineers and Android developers perform technical tasks without risking data exposure.</p>
-
-            <div class="alert alert-info" style="background-color: #f0f7ff; border-left: 4px solid #0052cc; color: #102b4c; padding: 15px; border-radius: 8px; margin: 20px 0;">
-                <p style="margin: 0; font-weight: 600;">💡 This Privacy Policy details our full adherence to Google Play Developer Policies, the European General Data Protection Regulation (GDPR), and the California Consumer Privacy Act (CCPA).</p>
-            </div>
-
-            <h2>2. Zero Personal Data Collection</h2>
-            <p>Developer <strong>does NOT collect, log, transmit, sell, or share personal information</strong> or identifiable telemetry. In particular:</p>
+            <p lang="en"><strong>Developer by Connect Tag</strong> · Updated January 2, 2027</p>
+            <h2>What stays on your device?</h2>
+            <p>You can use Developer without a Connect Tag account. Tools such as JSON formatting, color conversion and text inspection run locally. These tools do not send your input to Connect Tag servers. We do not sell your data or use advertising trackers or behavioral analytics in the app.</p>
+            <h2>When does the app connect to a server?</h2>
             <ul>
-                <li><strong>No Accounts Required:</strong> The app does not ask for your name, email, phone number, or login credentials.</li>
-                <li><strong>100% Client-Side Computation:</strong> Cryptographic calculations (AES, DES), JSON prettification, RegEx pattern matching, JWT token parsing, and SVG conversions happen strictly in-memory on your device.</li>
-                <li><strong>No Tracking SDKs:</strong> The application contains zero advertising SDKs, zero behavioral analytics, and zero telemetry trackers (No AdMob, Google Analytics, or Firebase Tracking).</li>
+                <li><strong>API requests.</strong> When you send a request, the server you choose receives the request URL, parameters, headers, body and any credentials you include. It can see your IP address. Check the destination and contents before sending. Use an encrypted connection for private information.</li>
+                <li><strong>Telegram bots.</strong> When you run a bot action, Telegram receives the bot token and the details needed for that action, such as a chat ID, message text or webhook URL. Checking a webhook contacts the specified server. Once you set a webhook, Telegram sends bot updates to that server until you change or remove the webhook.</li>
+                <li><strong>Previews and links.</strong> Web previews may load resources from addresses in your code. When you open an external link, your browser or chosen app handles it.</li>
             </ul>
-
-            <h2>3. Data Safety Commitment</h2>
-            <p>In full compliance with Google Play Data Safety standards, we confirm that Developer:</p>
-            <ul>
-                <li><strong>Neither collects nor shares</strong> any personal identifying data (such as names, emails, or phone numbers).</li>
-                <li><strong>Does not access</strong> location data, personal photos, videos, or on-device files.</li>
-                <li><strong>Does not query</strong> Advertising IDs or embed third-party behavioral analytics SDKs.</li>
-            </ul>
-
-            <h2>4. Local Storage &amp; Data Deletion</h2>
-            <p>Utilities offering persistent history (such as saved Privacy Policy templates or Bot configs) write exclusively to private, sandboxed local storage located inside your device's internal storage:</p>
-            <ul>
-                <li><strong>Individual Deletion:</strong> You can delete any saved project or bot record directly from the app interface.</li>
-                <li><strong>Complete Data Erasure:</strong> Clearing app data via Android Settings (Clear Data) or uninstalling the app permanently purges all local records from device memory.</li>
-            </ul>
-
-            <h2>5. Children's Privacy (COPPA)</h2>
-            <p>Developer is aimed at software developers and professionals. We do not knowingly collect or solicit personal information from children under the age of 13, adhering fully to COPPA requirements.</p>
-
-            <h2>6. Contact Us</h2>
-            <p>If you have any questions or feedback regarding this Privacy Policy, please contact our security team:</p>
-            <ul>
-                <li><strong>Email:</strong> developer@connecttag.org</li>
-                <li><strong>Official Website:</strong> <a href="https://connecttag.org" target="_blank" rel="noopener">https://connecttag.org</a></li>
-            </ul>
+            <p>Recipients handle the information under their own policies, including the <a href="https://telegram.org/privacy">Telegram privacy policy</a>. Copied cURL commands may contain credentials. Check them before sharing.</p>
+            <h2>Storage and deletion</h2>
+            <p>Projects you save and bot settings, including saved bot tokens, stay in the app’s private storage on your device. The app keeps a local history of the last 500 bot operations with time, action and outcome. Entries may also include the bot name and message ID. You can delete saved projects and bots and clear the operation history in the app.</p>
+            <p>Clear the app’s storage in Android settings or uninstall the app to remove local data. This does not delete information already received by external services or disconnect an active webhook. Remove the webhook in the bot tools or through Telegram and contact the receiving service about deleting its records.</p>
+            <h2>Children and contact</h2>
+            <p>Developer is designed for developers and is not directed at children under 13. For privacy questions, email Connect Tag at <a href="mailto:developer@connecttag.org">developer@connecttag.org</a>. Please leave out passwords and bot tokens.</p>
         </site-policy-section>
     </div>
 </div>
